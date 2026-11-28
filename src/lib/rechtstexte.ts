@@ -7,7 +7,7 @@
 // Verantwortlicher: bewusst „siehe Impressum“ – dort steht heute Sabine Kraus, den OpenAI-Vertrag hat Eric für
 // „ProPhotoSkills“ unterschrieben → vom Anwalt klären lassen.
 
-export const RECHT_STAND = "26.11.2026";
+export const RECHT_STAND = "28.11.2026";
 
 export type Abschnitt = { titel: string; absaetze: string[]; punkte?: string[] };
 export type Rechtstext = { titel: string; einleitung: string; abschnitte: Abschnitt[] };
@@ -38,7 +38,7 @@ export const DATENSCHUTZ: Record<"de" | "en", Rechtstext> = {
           "Noch auf deinem Gerät wird das Foto auf höchstens 1.600 Pixel verkleinert und neu gespeichert. Dabei fallen alle Metadaten weg – auch GPS-Standort und Seriennummer der Kamera.",
           "Erst wenn du auf „Bewerten lassen“ tippst, geht das verkleinerte Foto mit den fünf Aufnahmedaten an unseren Server (lens-gate). Der Server entfernt sicherheitshalber noch einmal alle Metadaten.",
           "Der Server schickt das Foto zur Bewertung an OpenAI (siehe Punkt 4) und gibt dir das Ergebnis zurück.",
-          "Wir speichern dein Foto nicht. Gespeichert wird nur das Ergebnis der Bewertung – und, nur wenn du den Haken setzt, ein kleines Vorschaubild (96 Pixel breit).",
+          "Wir speichern dein Foto nicht. Gespeichert wird nur das Ergebnis der Bewertung – und nur wenn du „Mit Vorschau“ gewählt hast, ein kleines Vorschaubild (96 Pixel breit).",
         ],
       },
       {
@@ -49,6 +49,7 @@ export const DATENSCHUTZ: Record<"de" | "en", Rechtstext> = {
           "Deine Einwilligung (ja/nein, Zeitpunkt, Version des Einwilligungstextes) – als Nachweis.",
           "Deine Bewertungen: Bildtitel, Punktzahlen, Texte und Tipps der KI, Markierungen, die fünf Aufnahmedaten, Datum, Sprache, verwendetes KI-Modell, deine Bestätigung der Bildrechte und – falls gewünscht – das Vorschaubild.",
           "Die Anzahl deiner Bewertungen pro Monat (nur Zahlen, für das Monatskontingent).",
+          "Welche ProPhotoSkills-Apps du nutzt (z. B. PPS Lens, PPS Books), wann zuerst und zuletzt, ob im Browser oder in der Android-App und ob du dich mit Passwort oder Google anmeldest – damit wir dir passende Inhalte zeigen und Fragen im Support beantworten können. Kein Standort, keine IP-Adresse.",
           "In deinem Browser: deine Anmeldung, die gewählte Sprache und deine Cookie-Auswahl (lokaler Speicher). Google Analytics oder andere Statistik-Dienste setzt PPS Lens derzeit nicht ein.",
         ],
       },
@@ -123,7 +124,7 @@ export const DATENSCHUTZ: Record<"de" | "en", Rechtstext> = {
           "Still on your device, the photo is resized to at most 1,600 pixels and saved again. All metadata is dropped – including GPS location and the camera's serial number.",
           "Only when you tap “Review” does the resized photo go to our server (lens-gate) together with the five shooting values. The server removes all metadata once more.",
           "The server sends the photo to OpenAI for the review (see section 4) and returns the result to you.",
-          "We do not store your photo. Only the review result is stored – and, only if you tick the box, a small thumbnail (96 pixels wide).",
+          "We do not store your photo. Only the review result is stored – and, only if you chose “With preview”, a small thumbnail (96 pixels wide).",
         ],
       },
       {
@@ -134,6 +135,7 @@ export const DATENSCHUTZ: Record<"de" | "en", Rechtstext> = {
           "Your consent (yes/no, time, version of the consent text) – as proof.",
           "Your reviews: title, scores, the AI's texts and tips, markers, the five shooting values, date, language, AI model used, your confirmation of the image rights and – if you wish – the thumbnail.",
           "The number of reviews per month (numbers only, for the monthly quota).",
+          "Which ProPhotoSkills apps you use (e.g. PPS Lens, PPS Books), when first and last, in the browser or the Android app, and whether you sign in with a password or Google – so we can show you suitable content and answer support questions. No location, no IP address.",
           "In your browser: your sign-in, chosen language and cookie choice (local storage). PPS Lens currently uses no Google Analytics or other statistics service.",
         ],
       },

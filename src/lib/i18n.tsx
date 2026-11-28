@@ -23,6 +23,15 @@ export const LANGS: { code: Lang; label: string; flag: string }[] = [
 type Dict = Record<string, string>;
 
 const de: Dict = {
+  "vorschau.title": "Verlauf mit Vorschaubildern?",
+  "vorschau.ja": "Mit Vorschau",
+  "vorschau.jaText": "Zu jeder Bewertung speichern wir ein kleines Vorschaubild (96 px). So siehst du im Verlauf sofort, welches Foto es war, und kannst deine Entwicklung verfolgen.",
+  "vorschau.nein": "Ohne Bild",
+  "vorschau.neinText": "Dein Foto wird nur bewertet und danach sofort verworfen. Im Verlauf stehen nur Punkte und Tipps, kein Bild.",
+  "vorschau.hint": "Du kannst das jederzeit im Verlauf unter „Deine Daten“ ändern.",
+  "vorschau.an": "Vorschaubild wird im Verlauf gespeichert.",
+  "vorschau.aus": "Kein Bild im Verlauf – nur Punkte und Tipps.",
+  "vorschau.aendern": "ändern",
   "lang.label": "Sprache",
   "footer.imprint": "Impressum",
   "footer.privacy": "Datenschutz",
@@ -186,6 +195,15 @@ const de: Dict = {
 };
 
 const en: Dict = {
+  "vorschau.title": "History with thumbnails?",
+  "vorschau.ja": "With preview",
+  "vorschau.jaText": "With every review we save a small thumbnail (96 px). That way you see right away in your history which photo it was and can follow your progress.",
+  "vorschau.nein": "Without image",
+  "vorschau.neinText": "Your photo is only reviewed and then discarded immediately. Your history shows scores and tips only, no image.",
+  "vorschau.hint": "You can change this at any time in your history under “Your data”.",
+  "vorschau.an": "A thumbnail is saved in your history.",
+  "vorschau.aus": "No image in your history – scores and tips only.",
+  "vorschau.aendern": "change",
   "lang.label": "Language",
   "footer.imprint": "Site notice",
   "footer.privacy": "Privacy",
@@ -349,6 +367,15 @@ const en: Dict = {
 };
 
 const fr: Dict = {
+  "vorschau.title": "Historique avec vignettes ?",
+  "vorschau.ja": "Avec aperçu",
+  "vorschau.jaText": "Pour chaque évaluation, nous enregistrons une petite vignette (96 px). Tu vois ainsi tout de suite dans l'historique de quelle photo il s'agit et tu peux suivre tes progrès.",
+  "vorschau.nein": "Sans image",
+  "vorschau.neinText": "Ta photo est seulement évaluée puis supprimée aussitôt. L'historique ne montre que les notes et les conseils, sans image.",
+  "vorschau.hint": "Tu peux changer ce choix à tout moment dans l'historique, sous « Tes données ».",
+  "vorschau.an": "Une vignette est enregistrée dans l'historique.",
+  "vorschau.aus": "Pas d'image dans l'historique – seulement notes et conseils.",
+  "vorschau.aendern": "modifier",
   "lang.label": "Langue",
   "footer.imprint": "Mentions légales",
   "footer.privacy": "Confidentialité",
@@ -512,6 +539,15 @@ const fr: Dict = {
 };
 
 const it: Dict = {
+  "vorschau.title": "Cronologia con anteprime?",
+  "vorschau.ja": "Con anteprima",
+  "vorschau.jaText": "Per ogni valutazione salviamo una piccola miniatura (96 px). Così nella cronologia vedi subito di quale foto si tratta e puoi seguire i tuoi progressi.",
+  "vorschau.nein": "Senza immagine",
+  "vorschau.neinText": "La tua foto viene solo valutata e poi eliminata subito. Nella cronologia restano solo punteggi e consigli, nessuna immagine.",
+  "vorschau.hint": "Puoi cambiarlo in qualsiasi momento nella cronologia, sotto «I tuoi dati».",
+  "vorschau.an": "Nella cronologia viene salvata una miniatura.",
+  "vorschau.aus": "Nessuna immagine nella cronologia – solo punteggi e consigli.",
+  "vorschau.aendern": "cambia",
   "lang.label": "Lingua",
   "footer.imprint": "Note legali",
   "footer.privacy": "Privacy",
@@ -675,6 +711,15 @@ const it: Dict = {
 };
 
 const es: Dict = {
+  "vorschau.title": "¿Historial con miniaturas?",
+  "vorschau.ja": "Con vista previa",
+  "vorschau.jaText": "Con cada valoración guardamos una pequeña miniatura (96 px). Así ves enseguida en el historial de qué foto se trata y puedes seguir tu evolución.",
+  "vorschau.nein": "Sin imagen",
+  "vorschau.neinText": "Tu foto solo se valora y se descarta enseguida. En el historial solo quedan puntos y consejos, sin imagen.",
+  "vorschau.hint": "Puedes cambiarlo cuando quieras en el historial, en «Tus datos».",
+  "vorschau.an": "Se guarda una miniatura en el historial.",
+  "vorschau.aus": "Sin imagen en el historial – solo puntos y consejos.",
+  "vorschau.aendern": "cambiar",
   "lang.label": "Idioma",
   "footer.imprint": "Aviso legal",
   "footer.privacy": "Privacidad",
@@ -838,6 +883,15 @@ const es: Dict = {
 };
 
 const pt: Dict = {
+  "vorschau.title": "Histórico com miniaturas?",
+  "vorschau.ja": "Com pré-visualização",
+  "vorschau.jaText": "Em cada avaliação guardamos uma pequena miniatura (96 px). Assim vês logo no histórico de que foto se trata e podes acompanhar a tua evolução.",
+  "vorschau.nein": "Sem imagem",
+  "vorschau.neinText": "A tua foto é apenas avaliada e depois descartada de imediato. No histórico ficam só pontuações e dicas, sem imagem.",
+  "vorschau.hint": "Podes mudar isto a qualquer momento no histórico, em «Os teus dados».",
+  "vorschau.an": "É guardada uma miniatura no histórico.",
+  "vorschau.aus": "Sem imagem no histórico – só pontuações e dicas.",
+  "vorschau.aendern": "alterar",
   "lang.label": "Idioma",
   "footer.imprint": "Informação legal",
   "footer.privacy": "Privacidade",
@@ -1001,6 +1055,15 @@ const pt: Dict = {
 };
 
 const el: Dict = {
+  "vorschau.title": "Ιστορικό με μικρογραφίες;",
+  "vorschau.ja": "Με προεπισκόπηση",
+  "vorschau.jaText": "Σε κάθε αξιολόγηση αποθηκεύουμε μια μικρή μικρογραφία (96 px). Έτσι βλέπεις αμέσως στο ιστορικό ποια φωτογραφία ήταν και παρακολουθείς την πρόοδό σου.",
+  "vorschau.nein": "Χωρίς εικόνα",
+  "vorschau.neinText": "Η φωτογραφία σου μόνο αξιολογείται και μετά απορρίπτεται αμέσως. Στο ιστορικό μένουν μόνο βαθμοί και συμβουλές, χωρίς εικόνα.",
+  "vorschau.hint": "Μπορείς να το αλλάξεις όποτε θέλεις στο ιστορικό, στα «Τα δεδομένα σου».",
+  "vorschau.an": "Αποθηκεύεται μικρογραφία στο ιστορικό.",
+  "vorschau.aus": "Χωρίς εικόνα στο ιστορικό – μόνο βαθμοί και συμβουλές.",
+  "vorschau.aendern": "αλλαγή",
   "lang.label": "Γλώσσα",
   "footer.imprint": "Νομικές πληροφορίες",
   "footer.privacy": "Απόρρητο",
@@ -1164,6 +1227,15 @@ const el: Dict = {
 };
 
 const ja: Dict = {
+  "vorschau.title": "履歴にサムネイルを残しますか？",
+  "vorschau.ja": "プレビューあり",
+  "vorschau.jaText": "評価ごとに小さなサムネイル（96 px）を保存します。履歴でどの写真かすぐ分かり、上達の過程を追えます。",
+  "vorschau.nein": "画像なし",
+  "vorschau.neinText": "写真は評価のみに使われ、その後すぐに破棄されます。履歴には点数とアドバイスだけが残り、画像は残りません。",
+  "vorschau.hint": "この設定は履歴の「あなたのデータ」でいつでも変更できます。",
+  "vorschau.an": "サムネイルが履歴に保存されます。",
+  "vorschau.aus": "履歴に画像は残りません（点数とアドバイスのみ）。",
+  "vorschau.aendern": "変更",
   "lang.label": "言語",
   "footer.imprint": "運営者情報",
   "footer.privacy": "プライバシー",

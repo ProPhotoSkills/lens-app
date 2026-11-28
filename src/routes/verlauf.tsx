@@ -9,6 +9,8 @@ import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { ladeExport, ladeVerlauf, loescheAlle, loescheBewertung, setzeEinwilligung, speichereJson, type VerlaufEintrag } from "@/lib/lens";
 import { useStand } from "@/lib/stand";
+import { VorschauOptionen } from "@/components/vorschau-wahl";
+import { setzeVorschau, useVorschau } from "@/lib/vorschau";
 
 // Verlauf + „Deine Daten“ (Datenschutz-Konzept: Löschen Art. 17, Auskunft/Export Art. 15/20, Widerruf der Einwilligung).
 // ?id=… zeigt eine Bewertung im Detail (ohne Foto – das wird nie gespeichert; nur das Vorschaubild, falls gewünscht).
@@ -167,6 +169,7 @@ function DeineDaten({ anzahl, nachLoeschen }: { anzahl: number; nachLoeschen: ()
   const { stand, setStand } = useStand();
   const [meldung, setMeldung] = useState<string | null>(null);
   const [laeuft, setLaeuft] = useState(false);
+  const vorschau = useVorschau();
   const knopf = "inline-flex w-full items-center justify-center gap-2 rounded-md border px-3 py-2 text-sm font-semibold disabled:opacity-50";
 
   async function exportieren() {
@@ -208,6 +211,11 @@ function DeineDaten({ anzahl, nachLoeschen }: { anzahl: number; nachLoeschen: ()
           {stand.einwilligung ? t("data.consentOn") : t("data.consentOff")}
         </p>
       )}
+      {/* v12: Vorschaubilder an/aus */}
+      <div>
+        <div className="mb-2 text-sm font-semibold text-stone-800">{t("vorschau.title")}</div>
+        <VorschauOptionen wert={vorschau} onWahl={setzeVorschau} />
+      </div>
       <div>
         <button type="button" disabled={laeuft} onClick={() => void exportieren()} className={`${knopf} border-stone-300 bg-white text-stone-800 hover:bg-stone-100`}>
           <Download className="h-4 w-4" /> {t("data.export")}

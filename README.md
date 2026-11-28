@@ -1,4 +1,4 @@
-# PPS Lens – KI-Foto-Coach (Repo lens-app) · v11
+# PPS Lens – KI-Foto-Coach (Repo lens-app) · v13
 
 Die App PPS Lens von ProPhotoSkills: Foto wählen, von der KI bewerten lassen, Verlauf ansehen.
 Namen wie PPS Books: Repo **lens-app** (wie books-app), Cloudflare-Worker **lens** → https://lens.prophotoskills.workers.dev (wie books → books.prophotoskills.workers.dev). Tor = Repo/Worker **lens-gate** (wie books-gate).
@@ -51,3 +51,5 @@ In einer späteren Android-Hülle kein Kaufknopf und keine Links zu Digistore �
 - v9: Fußzeile „Lens v9“ statt „Web v9“ · Plan/Kontingent als Kasten oben rechts · Fotoauswahl gesperrt mit Hinweis, solange die Zustimmung fehlt oder das Kontingent leer ist (Eric 26.11.).
 - v10: Foto-Bereich zeigt immer, was los ist: Zustimmungs-Karte, Kontingent leer (+ Datum, ab wann wieder), Fehler mit „Erneut versuchen“ oder die Fotoauswahl (Eric 26.11.).
 - v11: App-Texte in allen 8 Sprachen · Cookie-Hinweis immer (Analytics nur mit GA_ID + „Akzeptieren“), „Cookie-Einstellungen“ in der Fußzeile · „Mit Google anmelden“ vorbereitet, Schalter `src/lib/login-optionen.ts` (aus) (Eric 26.11.).
+- v12: Vorschaubild-Wahl einmal vorneweg (in der Zustimmung): „Mit Vorschau“ oder „Ohne Bild“, statt Haken bei jedem Foto; änderbar im Verlauf unter „Deine Daten“ (`src/lib/vorschau.ts`) (Eric 26.11.).
+- v13: meldet nach dem Anmelden 1× am Tag an Supabase, dass das Konto Lens genutzt hat (Browser/Android) – `src/lib/besuch.ts`, Umbau Konto & Zugang Schritt 5. Datenschutz-Seite ergänzt (Stand 28.11.2026).

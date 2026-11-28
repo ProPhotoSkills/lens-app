@@ -11,6 +11,8 @@ import { istBild, vorbereiten, type Vorbereitet } from "@/lib/bild";
 import { useI18n } from "@/lib/i18n";
 import { bewerte, type Ergebnis } from "@/lib/lens";
 import { useStand } from "@/lib/stand";
+import { VorschauKarte } from "@/components/vorschau-wahl";
+import { useVorschau } from "@/lib/vorschau";
 
 // Startseite: nicht angemeldet → kurze Vorstellung + Anmelden/Registrieren · angemeldet → KI-Foto-Coach
 // (Tab „KI-Foto-Coach“ aus DUMMY_pps-lens_v2.html; Beispielbilder, Portfolio-Knopf und Challenge-Knopf entfallen im MVP)
@@ -73,7 +75,7 @@ function Coach() {
   const [foto, setFoto] = useState<Vorbereitet | null>(null);
   const [liest, setLiest] = useState(false);
   const [rechte, setRechte] = useState(false);
-  const [thumbMerken, setThumbMerken] = useState(false);
+  const vorschau = useVorschau(); // v12: Wahl vorneweg statt Haken pro Foto
   const [laeuft, setLaeuft] = useState(false);
   const [ergebnis, setErgebnis] = useState<Ergebnis | null>(null);
   const [meldung, setMeldung] = useState<Meldung | null>(null);
@@ -111,7 +113,7 @@ function Coach() {
       exif: foto.exif,
       dateiname: foto.name,
       thumb: foto.thumb,
-      verlaufBild: thumbMerken,
+      verlaufBild: vorschau === true,
       sprache: lang,
     });
     setLaeuft(false);
@@ -179,6 +181,8 @@ function Coach() {
             </div>
           ) : !foto && !einwilligung ? (
             <EinwilligungKarte />
+          ) : !foto && vorschau === null ? (
+            <VorschauKarte />
           ) : !foto && leer && stand ? (
             <div className="space-y-2">
               <KontingentKarte limit={stand.limit} />
@@ -233,10 +237,12 @@ function Coach() {
                   <Link to="/nutzungsbedingungen" className="text-stone-500 underline underline-offset-2">{t("coach.rightsTerms")}</Link>
                 </span>
               </label>
-              <label className="flex items-start gap-2.5 text-sm text-stone-800">
-                <input type="checkbox" checked={thumbMerken} onChange={(e) => setThumbMerken(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-stone-800" />
-                <span>{t("coach.thumb")}</span>
-              </label>
+              <p className="flex flex-wrap items-center gap-1.5 text-xs text-stone-500">
+                {vorschau ? t("vorschau.an") : t("vorschau.aus")}
+                <Link to="/verlauf" search={{ id: undefined }} className="underline underline-offset-2">
+                  {t("vorschau.aendern")}
+                </Link>
+              </p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <button
                   type="button"

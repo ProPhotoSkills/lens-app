@@ -7,6 +7,8 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { createClient, type Session, type SupabaseClient } from "@supabase/supabase-js";
 
+import { besuchMelden } from "@/lib/besuch";
+
 // Öffentliche Werte des Projekts „Web Login“ (gleich wie in web und books-app).
 // Der anon-Schlüssel ist öffentlich – geschützt wird über die Datenbank-Regeln (RLS) und das Tor.
 const SUPABASE_URL = ((import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? "https://rkgjuqdkwaaymkruyhvy.supabase.co").replace(/\/+$/, "");
@@ -56,6 +58,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data: sub } = sb.auth.onAuthStateChange((_e, s) => setSession(s));
     return () => sub.subscription.unsubscribe();
   }, []);
+
+  // v13: Herkunft erfassen (1× am Tag je Konto)
+  const kontoId = session?.user?.id ?? null;
+  useEffect(() => {
+    void besuchMelden(supabase(), kontoId);
+  }, [kontoId]);
 
   const wert = useMemo<AuthCtx>(
     () => ({

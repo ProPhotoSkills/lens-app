@@ -8,6 +8,8 @@ import { useNurImBrowser } from "@/lib/app-umgebung";
 import { useI18n } from "@/lib/i18n";
 import { PRO_URL, setzeEinwilligung } from "@/lib/lens";
 import { useStand } from "@/lib/stand";
+import { VorschauOptionen } from "@/components/vorschau-wahl";
+import { setzeVorschau, useVorschau } from "@/lib/vorschau";
 
 /** Einwilligung vor dem ersten Foto (Datenschutz-Konzept: Transparenz vor dem Upload, Art. 6/7 DSGVO).
  *  Gespeichert wird sie im Tor mit Zeitpunkt + Textversion; ohne sie schickt das Tor kein Foto an die KI (428). */
@@ -15,12 +17,17 @@ export function EinwilligungKarte() {
   const { t } = useI18n();
   const { stand, setStand } = useStand();
   const [ja, setJa] = useState(false);
+  const gespeichert = useVorschau();
+  const [vorschau, setVorschau] = useState<boolean | null>(null);
+  const wahl = vorschau ?? gespeichert;
   const [laeuft, setLaeuft] = useState(false);
   const [fehler, setFehler] = useState<string | null>(null);
 
   async function speichern() {
     setLaeuft(true);
     setFehler(null);
+    if (wahl === null) return;
+    setzeVorschau(wahl);
     const r = await setzeEinwilligung(true);
     setLaeuft(false);
     if (r.daten) setStand(r.daten);
@@ -39,6 +46,12 @@ export function EinwilligungKarte() {
         <Link to="/nutzungsbedingungen" className="font-semibold underline underline-offset-2">{t("legal.terms")}</Link>
       </p>
       {stand?.version && <p className="mt-1 text-xs text-stone-400">{t("consent.version", { v: stand.version })}</p>}
+      {/* v12: Verlauf mit oder ohne Vorschaubild – gleich hier vorneweg */}
+      <div className="mt-4">
+        <div className="mb-2 text-sm font-semibold text-stone-900">{t("vorschau.title")}</div>
+        <VorschauOptionen wert={wahl} onWahl={setVorschau} />
+        <p className="mt-2 text-xs text-stone-500">{t("vorschau.hint")}</p>
+      </div>
       <label className="mt-4 flex items-start gap-2.5 text-sm text-stone-800">
         <input type="checkbox" checked={ja} onChange={(e) => setJa(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-stone-800" />
         <span>{t("consent.check")}</span>
@@ -46,7 +59,7 @@ export function EinwilligungKarte() {
       {fehler && <p className="mt-3 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{fehler}</p>}
       <button
         type="button"
-        disabled={!ja || laeuft}
+        disabled={!ja || laeuft || wahl === null}
         onClick={() => void speichern()}
         className="mt-4 inline-flex items-center justify-center rounded-md bg-stone-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-stone-700 disabled:opacity-50"
       >
