@@ -7,7 +7,7 @@
 // Verantwortlicher: bewusst „siehe Impressum“ – dort steht heute Sabine Kraus, den OpenAI-Vertrag hat Eric für
 // „ProPhotoSkills“ unterschrieben → vom Anwalt klären lassen.
 
-export const RECHT_STAND = "28.11.2026";
+export const RECHT_STAND = "29.11.2026";
 
 export type Abschnitt = { titel: string; absaetze: string[]; punkte?: string[] };
 export type Rechtstext = { titel: string; einleitung: string; abschnitte: Abschnitt[] };
@@ -50,7 +50,7 @@ export const DATENSCHUTZ: Record<"de" | "en", Rechtstext> = {
           "Deine Bewertungen: Bildtitel, Punktzahlen, Texte und Tipps der KI, Markierungen, die fünf Aufnahmedaten, Datum, Sprache, verwendetes KI-Modell, deine Bestätigung der Bildrechte und – falls gewünscht – das Vorschaubild.",
           "Die Anzahl deiner Bewertungen pro Monat (nur Zahlen, für das Monatskontingent).",
           "Welche ProPhotoSkills-Apps du nutzt (z. B. PPS Lens, PPS Books), wann zuerst und zuletzt, ob im Browser oder in der Android-App und ob du dich mit Passwort oder Google anmeldest – damit wir dir passende Inhalte zeigen und Fragen im Support beantworten können. Kein Standort, keine IP-Adresse.",
-          "In deinem Browser: deine Anmeldung, die gewählte Sprache und deine Cookie-Auswahl (lokaler Speicher). Google Analytics oder andere Statistik-Dienste setzt PPS Lens derzeit nicht ein.",
+          "In deinem Browser: deine Anmeldung, die gewählte Sprache und deine Cookie-Auswahl (lokaler Speicher). Statistik nur mit deiner Zustimmung, siehe unten „Google Analytics“.",
         ],
       },
       {
@@ -69,6 +69,14 @@ export const DATENSCHUTZ: Record<"de" | "en", Rechtstext> = {
           "Cloudflare, Inc. – betreibt die App und den Server lens-gate (Cloudflare Workers). [Vertrag zur Auftragsverarbeitung prüfen]",
           "Supabase, Inc. – Datenbank für Konto, Einwilligung und Bewertungen. [Serverstandort des Projekts „Web Login“ eintragen; Vertrag zur Auftragsverarbeitung prüfen]",
           "Digistore24 – nur wenn du ein Produkt kaufst (z. B. das MemberAbo); dafür gilt die Datenschutzerklärung von ProPhotoSkills.",
+        ],
+      },
+      {
+        titel: "5a. Google Analytics – nur mit deiner Zustimmung",
+        absaetze: [
+          "Wenn du im Cookie-Hinweis auf „Akzeptieren“ tippst, nutzt PPS Lens Google Analytics 4, um zu verstehen, wie die App genutzt wird (z. B. aufgerufene Seiten, Gerätetyp, ungefähre Region). Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google kann Daten auch in den USA verarbeiten; Grundlage ist das EU-US Data Privacy Framework bzw. die Standardvertragsklauseln.",
+          "Ohne deine Zustimmung wird Google Analytics nicht geladen. Deine Fotos und Bewertungen gehen nie an Google Analytics.",
+          "Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Du kannst sie jederzeit in der Fußzeile unter „Cookie-Einstellungen“ ändern oder widerrufen. [anwaltlich prüfen]",
         ],
       },
       {
@@ -136,7 +144,7 @@ export const DATENSCHUTZ: Record<"de" | "en", Rechtstext> = {
           "Your reviews: title, scores, the AI's texts and tips, markers, the five shooting values, date, language, AI model used, your confirmation of the image rights and – if you wish – the thumbnail.",
           "The number of reviews per month (numbers only, for the monthly quota).",
           "Which ProPhotoSkills apps you use (e.g. PPS Lens, PPS Books), when first and last, in the browser or the Android app, and whether you sign in with a password or Google – so we can show you suitable content and answer support questions. No location, no IP address.",
-          "In your browser: your sign-in, chosen language and cookie choice (local storage). PPS Lens currently uses no Google Analytics or other statistics service.",
+          "In your browser: your sign-in, chosen language and cookie choice (local storage). Statistics only with your consent, see “Google Analytics” below.",
         ],
       },
       {
@@ -155,6 +163,14 @@ export const DATENSCHUTZ: Record<"de" | "en", Rechtstext> = {
           "Cloudflare, Inc. – runs the app and the lens-gate server (Cloudflare Workers). [check data processing agreement]",
           "Supabase, Inc. – database for account, consent and reviews. [add server region of the “Web Login” project; check data processing agreement]",
           "Digistore24 – only if you buy a product (e.g. the MemberAbo); the ProPhotoSkills privacy policy applies.",
+        ],
+      },
+      {
+        titel: "5a. Google Analytics – only with your consent",
+        absaetze: [
+          "If you tap “Accept” in the cookie notice, PPS Lens uses Google Analytics 4 to understand how the app is used (e.g. pages viewed, device type, approximate region). The provider is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google may also process data in the USA, based on the EU-US Data Privacy Framework or the Standard Contractual Clauses.",
+          "Without your consent, Google Analytics is not loaded. Your photos and reviews are never sent to Google Analytics.",
+          "Legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG). You can change or withdraw it at any time via “Cookie settings” in the footer. [check with a lawyer]",
         ],
       },
       {

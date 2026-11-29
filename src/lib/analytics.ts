@@ -1,9 +1,10 @@
-// Google Analytics für PPS Lens – lens v1: noch KEIN eigener Datenstrom angelegt (GA_ID leer).
-// Solange GA_ID leer ist, lädt kein Google-Skript und der Cookie-Hinweis erscheint nicht (es gibt nur notwendige Speicher).
-// Sobald Eric in Google Analytics einen Datenstrom für die Lens-Adresse anlegt: Mess-ID hier eintragen
-// (wie books-app: gtag.js mit config, lädt NUR nach „Akzeptieren“ im Cookie-Hinweis).
+// Google Analytics für PPS Lens (lens.prophotoskills.workers.dev) – lens-app v17 (Eric 29.11.2026: „Tags setzen wie Books“).
+// Eigener Datenstrom „https://lens.prophotoskills.workers.dev/“, Stream-ID 16440710052
+// (Quelle: Brain 0_grundlagen/02_infrastruktur/google-analytics/Google Alle seiten.rtf).
+// Wie books-app: direkt gtag.js mit config (GTM-T9NKW3CD ist angelegt, wird nicht gebraucht).
+// Lädt NUR nach „Akzeptieren“ im Cookie-Hinweis.
 
-export const GA_ID = "";
+export const GA_ID = "G-B0DR6PC7S8";
 
 export const CONSENT_KEY = "ppsl_cookie_consent";
 /** "all" = Analytics erlaubt, "essential" = nur notwendige */

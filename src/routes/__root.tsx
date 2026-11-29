@@ -38,8 +38,18 @@ export const Route = createRootRoute({
       { title: "PPS Lens" },
       { name: "description", content: "PPS Lens – der KI-Foto-Coach von ProPhotoSkills: Foto hochladen, ehrliche Bewertung und konkrete Tipps bekommen." },
       { name: "author", content: "ProPhotoSkills" },
-      // lens v1: noch nicht für Suchmaschinen freigegeben, bis Eric live geht
-      { name: "robots", content: "noindex, nofollow" },
+      // v17 (Eric 29.11.: „Ja, freigeben wie Books“): für Suchmaschinen freigegeben, wie books-app v21
+      { name: "robots", content: "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" },
+      // v17: Bestätigung Bing Webmaster (wie books-app) und Google Search Console (gleicher Code wie KI-Coach,
+      // Quelle 0_grundlagen/02_infrastruktur/google-search-console/TAGS_google-bing-analytics_v3.md)
+      { name: "msvalidate.01", content: "9B1007E353A46F4EAEBA52F1CAD547DC" },
+      { name: "google-site-verification", content: "OdrrEUODlh4M0GZaT-aN0mNDcbph48d1-5XrqDUL3Ek" },
+      { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "PPS Lens" },
+      { property: "og:title", content: "PPS Lens – KI-Foto-Coach von ProPhotoSkills" },
+      { property: "og:description", content: "Foto hochladen, ehrliche Bewertung und konkrete Tipps bekommen. Mit Look-Studio direkt im Browser." },
+      { property: "og:url", content: "https://lens.prophotoskills.workers.dev/" },
+      { property: "og:image", content: "https://lens.prophotoskills.workers.dev/icon-512.png" },
       { name: "theme-color", content: "#f8e800" },
       // v5: installierbar (PWA) – iPhone/iPad brauchen eigene Angaben
       { name: "mobile-web-app-capable", content: "yes" },

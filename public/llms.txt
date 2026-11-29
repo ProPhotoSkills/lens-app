@@ -1,0 +1,14 @@
+# PPS Lens
+
+> PPS Lens ist der KI-Foto-Coach von ProPhotoSkills. Man lädt ein Foto hoch und bekommt eine ehrliche Bewertung mit Punkten, Markierungen im Bild und konkreten Tipps, dazu einen passenden Look. Im Look-Studio kann man Looks und Regler direkt im Browser ausprobieren, ohne Upload. Mit Konto gibt es 20 Bewertungen im Monat kostenlos, mit dem MemberAbo 300. Sprachen: Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch, Griechisch, Japanisch.
+
+## Seiten
+
+- [PPS Lens](https://lens.prophotoskills.workers.dev/): Startseite mit Beispiel-Bewertung und Look-Studio
+- [Datenschutz](https://lens.prophotoskills.workers.dev/datenschutz): was mit Fotos und Daten passiert
+- [Nutzungsbedingungen](https://lens.prophotoskills.workers.dev/nutzungsbedingungen)
+
+## Mehr
+
+- [ProPhotoSkills](https://prophotoskills.com/): Wissensplattform für professionelle Fotografie, Autor Eric P.
+- [PPS Books](https://books.prophotoskills.workers.dev/): Lese-App für die Photoguides
