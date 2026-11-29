@@ -71,14 +71,20 @@ export type VerlaufEintrag = {
   thumb?: string | null;
 };
 
-// Gleiche IDs und Namen wie PRESETS im Worker und im Dummy (Preset-Studio kommt später)
+// Gleiche IDs und Namen wie PRESETS im Worker (lens-gate_v7) und LOOKS in bildmaschine.ts
+// v16 (Eric 29.11.): ohne „Leica“, neu 7–11
 export const PRESETS: Record<number, string> = {
   1: "CyberRain Teal & Amber",
   2: "Golden Skin Soft Glow",
   3: "CineLog Kodak 2383",
   4: "Nordic Mist & Peaks",
-  5: "Monochrome Leica Contrast",
+  5: "Monochrome Street Contrast",
   6: "Anamorphic Night Drift",
+  7: "Velvia",
+  8: "Cinematic",
+  9: "Low Color",
+  10: "High-Key",
+  11: "Low-Key",
 };
 
 /** Antwort des Tors: status 0 = keine Verbindung */

@@ -1,13 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, ImagePlus, RotateCcw, Sparkles } from "lucide-react";
-import { useRef, useState } from "react";
+import { Check, ImagePlus, RotateCcw, Sparkles, SlidersHorizontal } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Bewertung, FotoBuehne, HistogrammKarte } from "@/components/ergebnis";
 import { EinwilligungKarte, Kontingent, KontingentKarte } from "@/components/hinweise";
 import { Installieren } from "@/components/installieren";
 import { KARTE, Rahmen } from "@/components/rahmen";
 import { useAuth } from "@/lib/auth";
-import { istBild, vorbereiten, type Vorbereitet } from "@/lib/bild";
+import { ACCEPT, istBild, ladeArbeitsbild, maxBytes, MB, vorbereiten, type Vorbereitet } from "@/lib/bild";
+import { BEISPIEL_BILD, beispielErgebnis } from "@/lib/beispiel";
+import { Studio } from "@/components/studio";
 import { useI18n } from "@/lib/i18n";
 import { bewerte, type Ergebnis } from "@/lib/lens";
 import { useStand } from "@/lib/stand";
@@ -25,35 +27,114 @@ function Start() {
   const { t } = useI18n();
   const { bereit, session } = useAuth();
   if (bereit && session) return <Coach />;
+  return <Rahmen untertitel={t("start.sub")}>{bereit && <BeispielStart />}</Rahmen>;
+}
+
+type Modus = "bewertung" | "studio";
+
+/** v15: Umschalter KI-Bewertung | Look-Studio */
+function ModusWahl({ modus, setModus }: { modus: Modus; setModus: (m: Modus) => void }) {
+  const { t } = useI18n();
+  const k = (an: boolean) =>
+    `inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold transition ${an ? "bg-stone-800 text-white shadow" : "text-stone-700 hover:bg-white"}`;
   return (
-    <Rahmen untertitel={t("start.sub")}>
-      {bereit && (
-        <div className={`${KARTE} max-w-xl p-6 sm:p-8`}>
-          <ul className="space-y-3">
-            {["start.p1", "start.p2", "start.p3"].map((k) => (
-              <li key={k} className="flex items-start gap-2.5 text-sm text-stone-800">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#f8e800]">
-                  <Check className="h-3 w-3 text-stone-900" />
-                </span>
-                {t(k)}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 text-xs text-stone-500">{t("start.plans")}</p>
-          <div className="mt-3">
-            <Installieren />
-          </div>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link to="/anmelden" search={{ weiter: undefined }} className="inline-flex items-center rounded-md bg-stone-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-stone-700">
-              {t("auth.login")}
-            </Link>
-            <Link to="/registrieren" search={{ weiter: undefined }} className="inline-flex items-center rounded-md border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-stone-800 hover:bg-stone-100">
-              {t("auth.register")}
-            </Link>
-          </div>
-        </div>
-      )}
-    </Rahmen>
+    <div className="inline-flex rounded-lg border border-stone-200 bg-white/80 p-1 shadow-sm backdrop-blur-sm" role="tablist">
+      <button type="button" role="tab" aria-selected={modus === "bewertung"} onClick={() => setModus("bewertung")} className={k(modus === "bewertung")}>
+        <Sparkles className="h-4 w-4" /> {t("mode.rate")}
+      </button>
+      <button type="button" role="tab" aria-selected={modus === "studio"} onClick={() => setModus("studio")} className={k(modus === "studio")}>
+        <SlidersHorizontal className="h-4 w-4" /> {t("mode.studio")}
+      </button>
+    </div>
+  );
+}
+
+/** v15: Schild „Beispiel“ + Satz über der Beispiel-Bewertung */
+function BeispielSchild() {
+  const { t } = useI18n();
+  return (
+    <div className="flex items-start gap-2 rounded-xl border border-stone-300 bg-[#fffbd1]/95 p-3 text-sm text-stone-800 shadow-lg">
+      <span className="shrink-0 rounded-full bg-[#f8e800] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-stone-900">{t("beispiel.badge")}</span>
+      <span>{t("beispiel.right")}</span>
+    </div>
+  );
+}
+
+/** v15: Arbeitsbild des Beispielfotos (für das Look-Studio) einmal laden */
+function useBeispielArbeit(aktiv: boolean): HTMLCanvasElement | null {
+  const [c, setC] = useState<HTMLCanvasElement | null>(null);
+  useEffect(() => {
+    if (!aktiv || c) return;
+    let lebt = true;
+    ladeArbeitsbild(BEISPIEL_BILD)
+      .then((x) => lebt && setC(x))
+      .catch((err) => console.warn("[lens] Beispiel", err));
+    return () => {
+      lebt = false;
+    };
+  }, [aktiv, c]);
+  return c;
+}
+
+/** v15 Startansicht Variante 2 (Eric 28.11.): alle Felder sofort sichtbar – Beispielfoto mit Beispiel-Bewertung, Anmelden im Fotofeld */
+function BeispielStart() {
+  const { t, lang } = useI18n();
+  const [modus, setModus] = useState<Modus>("bewertung");
+  const [look, setLook] = useState<number | undefined>(undefined);
+  const e = beispielErgebnis(lang);
+  const arbeit = useBeispielArbeit(modus === "studio");
+  const anmelden: ReactNode = (
+    <div className={`${KARTE} p-5 sm:p-6`}>
+      <p className="text-sm font-medium text-stone-900">{t("beispiel.login")}</p>
+      <ul className="mt-4 space-y-2.5">
+        {["start.p1", "start.p2", "start.p3"].map((k) => (
+          <li key={k} className="flex items-start gap-2.5 text-sm text-stone-800">
+            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#f8e800]">
+              <Check className="h-3 w-3 text-stone-900" />
+            </span>
+            {t(k)}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 text-xs text-stone-500">{t("start.plans")}</p>
+      <p className="mt-1 text-[11px] text-stone-400">{t("coach.formats")}</p>
+      <div className="mt-3">
+        <Installieren />
+      </div>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <Link to="/anmelden" search={{ weiter: undefined }} className="inline-flex items-center rounded-md bg-stone-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-stone-700">
+          {t("auth.login")}
+        </Link>
+        <Link to="/registrieren" search={{ weiter: undefined }} className="inline-flex items-center rounded-md border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-stone-800 hover:bg-stone-100">
+          {t("auth.register")}
+        </Link>
+      </div>
+    </div>
+  );
+  return (
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+      <div className="min-w-0 space-y-4 lg:col-span-2">
+        <ModusWahl modus={modus} setModus={setModus} />
+        {modus === "studio" ? (
+          <Studio arbeit={arbeit} name="heli-beispiel.jpg" empfohlen={e.preset} startLook={look} maxKante={2048} istPro={false} />
+        ) : (
+          <FotoBuehne src={BEISPIEL_BILD} titel={t("beispiel.title")} exif={null} markers={e.markers} />
+        )}
+        {anmelden}
+        {modus === "bewertung" && <HistogrammKarte src={BEISPIEL_BILD} />}
+      </div>
+      <aside className="min-w-0 space-y-4">
+        <BeispielSchild />
+        <Bewertung
+          e={e}
+          onLook={(id) => {
+            setLook(id);
+            setModus("studio");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        />
+      </aside>
+    </div>
   );
 }
 
@@ -80,6 +161,9 @@ function Coach() {
   const [ergebnis, setErgebnis] = useState<Ergebnis | null>(null);
   const [meldung, setMeldung] = useState<Meldung | null>(null);
   const [ziehen, setZiehen] = useState(false);
+  const [modus, setModus] = useState<Modus>("bewertung"); // v15
+  const [studioLook, setStudioLook] = useState<number | undefined>(undefined);
+  const beispielArbeit = useBeispielArbeit(!foto && modus === "studio");
 
   const einwilligung = !!stand?.einwilligung;
   const leer = !!stand && stand.genutzt >= stand.limit; // Kontingent für diesen Monat aufgebraucht
@@ -89,6 +173,8 @@ function Coach() {
     setMeldung(null);
     setErgebnis(null);
     if (!istBild(f)) return setMeldung({ art: "fehler", text: t("err.notImage") });
+    // v15: 20 MB, RAW/TIFF 150 MB (Eric 28.11.)
+    if (f.size > maxBytes(f)) return setMeldung({ art: "fehler", text: t("err.tooBig", { mb: Math.round(maxBytes(f) / MB) }) });
     setLiest(true);
     try {
       setFoto(await vorbereiten(f));
@@ -96,7 +182,16 @@ function Coach() {
     } catch (err) {
       console.warn(err);
       setFoto(null);
-      setMeldung({ art: "fehler", text: t("err.format") });
+      const grund = err instanceof Error ? err.message : "";
+      setMeldung({
+        art: "fehler",
+        text:
+          grund === "zu_gross"
+            ? t("err.tooBig", { mb: Math.round(maxBytes(f) / MB) })
+            : grund === "raw_vorschau"
+              ? t("err.rawPreview")
+              : t("err.format"),
+      });
     } finally {
       setLiest(false);
       if (eingabe.current) eingabe.current.value = "";
@@ -126,7 +221,7 @@ function Coach() {
     }
     const roh = r.roh ?? {};
     if (r.status === 402) {
-      setMeldung({ art: "kontingent", limit: Number(roh.limit ?? stand?.limit ?? 3) });
+      setMeldung({ art: "kontingent", limit: Number(roh.limit ?? stand?.limit ?? 20) });
       void laden();
     } else if (r.status === 428) void laden(); // zeigt die Einwilligung wieder
     else if (r.status === 422) setMeldung({ art: "fehler", text: t("err.kein_foto") });
@@ -140,11 +235,19 @@ function Coach() {
   function neu() {
     setFoto(null);
     setErgebnis(null);
+    setStudioLook(undefined);
     setMeldung(null);
     eingabe.current?.click();
   }
 
   const titel = ergebnis?.title ?? foto?.name ?? t("coach.pick");
+
+  /** v15: „Im Look-Studio ausprobieren“ */
+  function zumStudio(id: number) {
+    setStudioLook(id);
+    setModus("studio");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   return (
     <Rahmen>
@@ -159,13 +262,38 @@ function Coach() {
       <input
         ref={eingabe}
         type="file"
-        accept="image/*,.heic,.heif"
+        accept={ACCEPT}
         className="sr-only"
         onChange={(e) => void waehle(e.target.files?.[0])}
       />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <div className="min-w-0 space-y-4 lg:col-span-2">
+          <ModusWahl modus={modus} setModus={setModus} />
+          {/* v15: Look-Studio – mit eigenem Foto, sonst am Beispielfoto */}
+          {modus === "studio" && (
+            <Studio
+              arbeit={foto ? foto.arbeit : beispielArbeit}
+              name={foto ? foto.name : "heli-beispiel.jpg"}
+              empfohlen={ergebnis?.preset ?? (foto ? undefined : 1)}
+              startLook={studioLook}
+              maxKante={stand?.plan === "pro" ? 4096 : 2048}
+              istPro={stand?.plan === "pro"}
+              hinweis={
+                foto ? (
+                  foto.art === "raw" ? <p className="text-xs text-stone-500">{t("studio.raw")}</p> : null
+                ) : (
+                  <p className="flex items-center gap-2 text-xs text-stone-600">
+                    <span className="rounded-full bg-[#f8e800] px-2 py-0.5 text-[10px] font-bold uppercase text-stone-900">{t("beispiel.badge")}</span>
+                    <button type="button" onClick={() => eingabe.current?.click()} className="font-semibold underline underline-offset-2">
+                      {t("coach.pick")}
+                    </button>
+                  </p>
+                )
+              }
+            />
+          )}
+          {modus === "bewertung" && <>
           {/* v10: Der Foto-Bereich ist IMMER sichtbar. Geht gerade kein Foto, steht genau hier warum + was zu tun ist
               (Eric 26.11.: „er zeigt nicht an, dass ich hier was dazuladen kann“) */}
           {!foto && !stand && !standFehler ? (
@@ -214,6 +342,7 @@ function Coach() {
                 {liest ? t("coach.reading") : t("coach.drop")}
               </span>
               <span className="max-w-md text-sm text-stone-500">{t("coach.local")}</span>
+              <span className="max-w-md text-[11px] text-stone-400">{t("coach.formats")}</span>
             </button>
           ) : (
             <FotoBuehne src={foto.bild} titel={titel} exif={ergebnis?.exif ?? foto.exif} laeuft={laeuft} markers={ergebnis?.markers} />
@@ -275,6 +404,7 @@ function Coach() {
           )}
 
           <HistogrammKarte src={foto?.bild ?? null} />
+          </>}
 
           {meldung?.art === "kontingent" && !leer && <KontingentKarte limit={meldung.limit} />}
           {meldung && meldung.art !== "kontingent" && (
@@ -290,7 +420,16 @@ function Coach() {
         </div>
 
         <aside className="min-w-0">
-          {ergebnis ? <Bewertung e={ergebnis} /> : <div className={`${KARTE} p-5 text-sm text-stone-500`}>{t("score.empty")}</div>}
+          {/* v15: ohne eigenes Ergebnis die Beispiel-Bewertung (Variante 2) */}
+          {ergebnis ? (
+            <Bewertung e={ergebnis} onLook={zumStudio} />
+          ) : (
+            <div className="space-y-4">
+              {foto && <div className={`${KARTE} p-5 text-sm text-stone-500`}>{t("score.empty")}</div>}
+              <BeispielSchild />
+              <Bewertung e={beispielErgebnis(lang)} onLook={zumStudio} />
+            </div>
+          )}
         </aside>
       </div>
     </Rahmen>

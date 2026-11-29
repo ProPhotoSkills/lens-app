@@ -204,7 +204,7 @@ export const NUTZUNG: Record<"de" | "en", Rechtstext> = {
         titel: "2. Was PPS Lens leistet",
         absaetze: [
           "PPS Lens bewertet Fotos, die du hochlädst, mit Hilfe künstlicher Intelligenz und gibt dir Punktzahlen, Erklärungen und Tipps für deine nächsten Aufnahmen.",
-          "Mit einem kostenlosen Konto sind 3 Bewertungen pro Kalendermonat enthalten, mit dem ProPhotoSkills-MemberAbo 300. Nicht genutzte Bewertungen verfallen am Monatsende. Wir bemühen uns um eine ständige Verfügbarkeit, können sie aber nicht garantieren. [Kontingente und Leistungsbeschreibung mit dem MemberAbo abgleichen]",
+          "Mit einem kostenlosen Konto sind 20 Bewertungen pro Kalendermonat enthalten, mit dem ProPhotoSkills-MemberAbo 300. Nicht genutzte Bewertungen verfallen am Monatsende. Wir bemühen uns um eine ständige Verfügbarkeit, können sie aber nicht garantieren. [Kontingente und Leistungsbeschreibung mit dem MemberAbo abgleichen]",
         ],
       },
       {
@@ -264,7 +264,7 @@ export const NUTZUNG: Record<"de" | "en", Rechtstext> = {
         titel: "2. What PPS Lens does",
         absaetze: [
           "PPS Lens reviews photos you upload using artificial intelligence and gives you scores, explanations and tips for your next shots.",
-          "A free account includes 3 reviews per calendar month, the ProPhotoSkills MemberAbo 300. Unused reviews expire at the end of the month. We aim for constant availability but cannot guarantee it. [align quotas with the MemberAbo]",
+          "A free account includes 20 reviews per calendar month, the ProPhotoSkills MemberAbo 300. Unused reviews expire at the end of the month. We aim for constant availability but cannot guarantee it. [align quotas with the MemberAbo]",
         ],
       },
       {

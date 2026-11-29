@@ -45,7 +45,7 @@ export function Ring({ wert, gross = true }: { wert: number; gross?: boolean }) 
 }
 
 /** Rechte Spalte: Note, Kategorien, Fazit, Tipps, Look */
-export function Bewertung({ e }: { e: Ergebnis }) {
+export function Bewertung({ e, onLook }: { e: Ergebnis; onLook?: (id: number) => void }) {
   const { t } = useI18n();
   const linksErlaubt = useNurImBrowser() || !ANDROID_OHNE.lektionLinks;
   const sortiert = [...KATS].sort((a, b) => e.scores[b] - e.scores[a]);
@@ -148,16 +148,26 @@ export function Bewertung({ e }: { e: Ergebnis }) {
           <div className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-stone-600">{t("score.preset")}</div>
           <div className="font-bold text-stone-900">{PRESETS[e.preset]}</div>
           <p className="mt-1 text-xs text-stone-600">{t("score.presetSoon")}</p>
+          {/* v15: direkt ins Look-Studio mit diesem Look */}
+          {onLook && (
+            <button
+              type="button"
+              onClick={() => onLook(e.preset)}
+              className="mt-3 inline-flex items-center gap-2 rounded-md bg-stone-800 px-4 py-2 text-xs font-semibold text-white hover:bg-stone-700"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" /> {t("score.presetTry")}
+            </button>
+          )}
         </div>
       )}
 
-      {/* v6: Google Play (KI-Inhalte) – Nutzer müssen eine KI-Antwort melden können */}
-      <a
+      {/* v6: Google Play (KI-Inhalte) – Nutzer müssen eine KI-Antwort melden können (nicht beim festen Beispiel) */}
+      {e.id !== "beispiel" && <a
         href={`mailto:support@prophotoskills.com?subject=${encodeURIComponent(t("report.subject"))}&body=${encodeURIComponent(t("report.body", { id: e.id ?? "-" }))}`}
         className="inline-flex items-center gap-1.5 text-xs text-stone-500 underline underline-offset-2 hover:text-stone-800"
       >
         <Flag className="h-3.5 w-3.5" /> {t("report.link")}
-      </a>
+      </a>}
     </div>
   );
 }

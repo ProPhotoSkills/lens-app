@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { useUmgebung } from "@/lib/app-umgebung";
 import { ANDROID_OHNE, APP_TEXTE } from "@/lib/android-schalter";
 import { load, save } from "@/lib/storage";
+import { TEXTE_V15 } from "@/lib/i18n-v15";
 
 // Sprachen von PPS Lens – gleiche 8 Flaggen wie Books und prophotoskills.com.
 // Die Flagge stellt die App-Texte UND die Sprache der KI-Bewertung um (lens-gate antwortet in allen 8).
@@ -65,7 +66,7 @@ const de: Dict = {
   "auth.register": "Kostenlos registrieren",
   "reg.title": "Kostenloses Konto",
   "reg.password": "Passwort wählen (mind. 8 Zeichen)",
-  "reg.hint": "Mit einem kostenlosen Konto lässt du 3 Fotos im Monat bewerten. Dasselbe Konto gilt auch für PPS Books und alle anderen ProPhotoSkills-Apps.",
+  "reg.hint": "Mit einem kostenlosen Konto lässt du 20 Fotos im Monat bewerten. Dasselbe Konto gilt auch für PPS Books und alle anderen ProPhotoSkills-Apps.",
   "reg.newsletter": "Ja, ich möchte den ProPhotoSkills-Newsletter per E-Mail erhalten. Freiwillig, jederzeit abbestellbar.",
   "reg.privacy": "Was mit deinen Daten passiert:",
   "reg.submit": "Konto anlegen",
@@ -78,7 +79,7 @@ const de: Dict = {
   "start.p1": "Bildaufbau, Licht, Schärfe und Farbe – je mit Punktzahl und Begründung",
   "start.p2": "3 konkrete Tipps für dein nächstes Foto, mit Werten zum Einstellen",
   "start.p3": "Dein Foto wird nicht gespeichert – GPS und Seriennummer werden vorher entfernt",
-  "start.plans": "Kostenlos: 3 Bewertungen im Monat · mit dem MemberAbo: 300",
+  "start.plans": "Kostenlos: 20 Bewertungen im Monat · mit dem MemberAbo: 300",
   "consent.title": "Bevor du ein Foto bewerten lässt",
   "consent.text": "Für die Bewertung wird dein Foto auf deinem Gerät verkleinert und ohne Standort- und Kameradaten (GPS, Seriennummer) an OpenAI übertragen (Vertragspartner OpenAI Ireland, Verarbeitung auch in den USA auf Grundlage der EU-Standardvertragsklauseln). OpenAI nutzt es nicht zum Training und kann Anfragen zur Missbrauchskontrolle bis zu 30 Tage aufbewahren. Wir speichern dein Foto nicht – nur das Ergebnis (und auf Wunsch ein kleines Vorschaubild). Du kannst deine Bewertungen jederzeit löschen und diese Einwilligung widerrufen.",
   "consent.check": "Ich stimme zu.",
@@ -237,7 +238,7 @@ const en: Dict = {
   "auth.register": "Sign up for free",
   "reg.title": "Free account",
   "reg.password": "Choose a password (at least 8 characters)",
-  "reg.hint": "With a free account you get 3 photo reviews per month. The same account also works for PPS Books and all other ProPhotoSkills apps.",
+  "reg.hint": "With a free account you get 20 photo reviews per month. The same account also works for PPS Books and all other ProPhotoSkills apps.",
   "reg.newsletter": "Yes, I would like to receive the ProPhotoSkills newsletter by email. Optional, unsubscribe at any time.",
   "reg.privacy": "What happens to your data:",
   "reg.submit": "Create account",
@@ -250,7 +251,7 @@ const en: Dict = {
   "start.p1": "Composition, light, sharpness and colour – each with a score and explanation",
   "start.p2": "3 concrete tips for your next photo, with settings to try",
   "start.p3": "Your photo is not stored – GPS and serial number are removed first",
-  "start.plans": "Free: 3 reviews per month · with the MemberAbo: 300",
+  "start.plans": "Free: 20 reviews per month · with the MemberAbo: 300",
   "consent.title": "Before your photo is reviewed",
   "consent.text": "For the review, your photo is resized on your device and sent without location or camera data (GPS, serial number) to OpenAI (contracting party OpenAI Ireland, processing also in the USA based on the EU Standard Contractual Clauses). OpenAI does not use it for training and may keep requests for up to 30 days to detect abuse. We do not store your photo – only the result (and, if you wish, a small thumbnail). You can delete your reviews and withdraw this consent at any time.",
   "consent.check": "I agree.",
@@ -409,7 +410,7 @@ const fr: Dict = {
   "auth.or": "ou",
   "reg.title": "Compte gratuit",
   "reg.password": "Choisis un mot de passe (8 caractères minimum)",
-  "reg.hint": "Avec un compte gratuit, tu fais évaluer 3 photos par mois. Le même compte fonctionne aussi pour PPS Books et toutes les autres applis ProPhotoSkills.",
+  "reg.hint": "Avec un compte gratuit, tu fais évaluer 20 photos par mois. Le même compte fonctionne aussi pour PPS Books et toutes les autres applis ProPhotoSkills.",
   "reg.newsletter": "Oui, je souhaite recevoir la newsletter ProPhotoSkills par e-mail. Facultatif, désinscription à tout moment.",
   "reg.privacy": "Ce qu'il advient de tes données :",
   "reg.submit": "Créer le compte",
@@ -422,7 +423,7 @@ const fr: Dict = {
   "start.p1": "Composition, lumière, netteté et couleur – chacune avec une note et une explication",
   "start.p2": "3 conseils concrets pour ta prochaine photo, avec des réglages à essayer",
   "start.p3": "Ta photo n'est pas enregistrée – le GPS et le numéro de série sont supprimés avant",
-  "start.plans": "Gratuit : 3 évaluations par mois · avec le MemberAbo : 300",
+  "start.plans": "Gratuit : 20 évaluations par mois · avec le MemberAbo : 300",
   "consent.title": "Avant de faire évaluer une photo",
   "consent.text": "Pour l'évaluation, ta photo est réduite sur ton appareil et envoyée sans données de localisation ni d'appareil (GPS, numéro de série) à OpenAI (partenaire contractuel OpenAI Ireland, traitement aussi aux États-Unis sur la base des clauses contractuelles types de l'UE). OpenAI ne l'utilise pas pour l'entraînement et peut conserver les requêtes jusqu'à 30 jours pour détecter les abus. Nous n'enregistrons pas ta photo – seulement le résultat (et, si tu le souhaites, une petite vignette). Tu peux supprimer tes évaluations et retirer ce consentement à tout moment.",
   "consent.check": "J'accepte.",
@@ -581,7 +582,7 @@ const it: Dict = {
   "auth.or": "oppure",
   "reg.title": "Account gratuito",
   "reg.password": "Scegli una password (almeno 8 caratteri)",
-  "reg.hint": "Con un account gratuito fai valutare 3 foto al mese. Lo stesso account vale anche per PPS Books e tutte le altre app ProPhotoSkills.",
+  "reg.hint": "Con un account gratuito fai valutare 20 foto al mese. Lo stesso account vale anche per PPS Books e tutte le altre app ProPhotoSkills.",
   "reg.newsletter": "Sì, desidero ricevere la newsletter ProPhotoSkills via e-mail. Facoltativo, disiscrizione in qualsiasi momento.",
   "reg.privacy": "Cosa succede ai tuoi dati:",
   "reg.submit": "Crea account",
@@ -594,7 +595,7 @@ const it: Dict = {
   "start.p1": "Composizione, luce, nitidezza e colore – ciascuno con punteggio e spiegazione",
   "start.p2": "3 consigli concreti per la tua prossima foto, con impostazioni da provare",
   "start.p3": "La tua foto non viene salvata – GPS e numero di serie vengono rimossi prima",
-  "start.plans": "Gratis: 3 valutazioni al mese · con il MemberAbo: 300",
+  "start.plans": "Gratis: 20 valutazioni al mese · con il MemberAbo: 300",
   "consent.title": "Prima di far valutare una foto",
   "consent.text": "Per la valutazione, la tua foto viene ridimensionata sul tuo dispositivo e inviata senza dati di posizione o della fotocamera (GPS, numero di serie) a OpenAI (controparte contrattuale OpenAI Ireland, trattamento anche negli USA sulla base delle clausole contrattuali standard UE). OpenAI non la usa per l'addestramento e può conservare le richieste fino a 30 giorni per individuare abusi. Non salviamo la tua foto – solo il risultato (e, se vuoi, una piccola miniatura). Puoi eliminare le tue valutazioni e revocare questo consenso in qualsiasi momento.",
   "consent.check": "Acconsento.",
@@ -753,7 +754,7 @@ const es: Dict = {
   "auth.or": "o",
   "reg.title": "Cuenta gratuita",
   "reg.password": "Elige una contraseña (mínimo 8 caracteres)",
-  "reg.hint": "Con una cuenta gratuita puedes evaluar 3 fotos al mes. La misma cuenta sirve también para PPS Books y todas las demás apps de ProPhotoSkills.",
+  "reg.hint": "Con una cuenta gratuita puedes evaluar 20 fotos al mes. La misma cuenta sirve también para PPS Books y todas las demás apps de ProPhotoSkills.",
   "reg.newsletter": "Sí, quiero recibir la newsletter de ProPhotoSkills por e-mail. Opcional, puedes darte de baja cuando quieras.",
   "reg.privacy": "Qué pasa con tus datos:",
   "reg.submit": "Crear cuenta",
@@ -766,7 +767,7 @@ const es: Dict = {
   "start.p1": "Composición, luz, nitidez y color – cada uno con puntuación y explicación",
   "start.p2": "3 consejos concretos para tu próxima foto, con ajustes para probar",
   "start.p3": "Tu foto no se guarda – el GPS y el número de serie se eliminan antes",
-  "start.plans": "Gratis: 3 valoraciones al mes · con el MemberAbo: 300",
+  "start.plans": "Gratis: 20 valoraciones al mes · con el MemberAbo: 300",
   "consent.title": "Antes de que se valore tu foto",
   "consent.text": "Para la valoración, tu foto se reduce en tu dispositivo y se envía sin datos de ubicación ni de cámara (GPS, número de serie) a OpenAI (parte contratante OpenAI Ireland, tratamiento también en EE. UU. sobre la base de las cláusulas contractuales tipo de la UE). OpenAI no la usa para entrenar y puede conservar las solicitudes hasta 30 días para detectar abusos. No guardamos tu foto – solo el resultado (y, si quieres, una pequeña miniatura). Puedes borrar tus valoraciones y retirar este consentimiento en cualquier momento.",
   "consent.check": "Acepto.",
@@ -925,7 +926,7 @@ const pt: Dict = {
   "auth.or": "ou",
   "reg.title": "Conta gratuita",
   "reg.password": "Escolhe uma palavra-passe (mínimo 8 caracteres)",
-  "reg.hint": "Com uma conta gratuita avalias 3 fotos por mês. A mesma conta serve também para o PPS Books e todas as outras apps ProPhotoSkills.",
+  "reg.hint": "Com uma conta gratuita avalias 20 fotos por mês. A mesma conta serve também para o PPS Books e todas as outras apps ProPhotoSkills.",
   "reg.newsletter": "Sim, quero receber a newsletter ProPhotoSkills por e-mail. Opcional, podes cancelar a qualquer momento.",
   "reg.privacy": "O que acontece aos teus dados:",
   "reg.submit": "Criar conta",
@@ -938,7 +939,7 @@ const pt: Dict = {
   "start.p1": "Composição, luz, nitidez e cor – cada uma com pontuação e explicação",
   "start.p2": "3 dicas concretas para a tua próxima foto, com definições para experimentar",
   "start.p3": "A tua foto não é guardada – o GPS e o número de série são removidos antes",
-  "start.plans": "Grátis: 3 avaliações por mês · com o MemberAbo: 300",
+  "start.plans": "Grátis: 20 avaliações por mês · com o MemberAbo: 300",
   "consent.title": "Antes de a tua foto ser avaliada",
   "consent.text": "Para a avaliação, a tua foto é reduzida no teu dispositivo e enviada sem dados de localização nem da câmara (GPS, número de série) para a OpenAI (parte contratante OpenAI Ireland, tratamento também nos EUA com base nas cláusulas contratuais-tipo da UE). A OpenAI não a usa para treino e pode guardar os pedidos até 30 dias para detetar abusos. Não guardamos a tua foto – apenas o resultado (e, se quiseres, uma pequena miniatura). Podes apagar as tuas avaliações e retirar este consentimento a qualquer momento.",
   "consent.check": "Concordo.",
@@ -1097,7 +1098,7 @@ const el: Dict = {
   "auth.or": "ή",
   "reg.title": "Δωρεάν λογαριασμός",
   "reg.password": "Διάλεξε κωδικό (τουλάχιστον 8 χαρακτήρες)",
-  "reg.hint": "Με δωρεάν λογαριασμό αξιολογείς 3 φωτογραφίες τον μήνα. Ο ίδιος λογαριασμός ισχύει και για το PPS Books και όλες τις άλλες εφαρμογές ProPhotoSkills.",
+  "reg.hint": "Με δωρεάν λογαριασμό αξιολογείς 20 φωτογραφίες τον μήνα. Ο ίδιος λογαριασμός ισχύει και για το PPS Books και όλες τις άλλες εφαρμογές ProPhotoSkills.",
   "reg.newsletter": "Ναι, θέλω να λαμβάνω το newsletter της ProPhotoSkills με e-mail. Προαιρετικό, διαγραφή ανά πάσα στιγμή.",
   "reg.privacy": "Τι γίνεται με τα δεδομένα σου:",
   "reg.submit": "Δημιουργία λογαριασμού",
@@ -1110,7 +1111,7 @@ const el: Dict = {
   "start.p1": "Σύνθεση, φως, ευκρίνεια και χρώμα – το καθένα με βαθμό και εξήγηση",
   "start.p2": "3 συγκεκριμένες συμβουλές για την επόμενη φωτογραφία σου, με ρυθμίσεις για δοκιμή",
   "start.p3": "Η φωτογραφία σου δεν αποθηκεύεται – το GPS και ο σειριακός αριθμός αφαιρούνται πρώτα",
-  "start.plans": "Δωρεάν: 3 αξιολογήσεις τον μήνα · με το MemberAbo: 300",
+  "start.plans": "Δωρεάν: 20 αξιολογήσεις τον μήνα · με το MemberAbo: 300",
   "consent.title": "Πριν αξιολογηθεί η φωτογραφία σου",
   "consent.text": "Για την αξιολόγηση, η φωτογραφία σου σμικρύνεται στη συσκευή σου και αποστέλλεται χωρίς δεδομένα τοποθεσίας ή κάμερας (GPS, σειριακός αριθμός) στην OpenAI (αντισυμβαλλόμενος OpenAI Ireland, επεξεργασία και στις ΗΠΑ βάσει των τυποποιημένων συμβατικών ρητρών της ΕΕ). Η OpenAI δεν τη χρησιμοποιεί για εκπαίδευση και μπορεί να κρατά τα αιτήματα έως 30 ημέρες για εντοπισμό κατάχρησης. Δεν αποθηκεύουμε τη φωτογραφία σου – μόνο το αποτέλεσμα (και, αν θέλεις, μια μικρή μικρογραφία). Μπορείς να διαγράψεις τις αξιολογήσεις σου και να ανακαλέσεις αυτή τη συγκατάθεση ανά πάσα στιγμή.",
   "consent.check": "Συμφωνώ.",
@@ -1269,7 +1270,7 @@ const ja: Dict = {
   "auth.or": "または",
   "reg.title": "無料アカウント",
   "reg.password": "パスワードを設定（8 文字以上）",
-  "reg.hint": "無料アカウントでは月 3 枚の写真を評価できます。同じアカウントで PPS Books やほかの ProPhotoSkills アプリも使えます。",
+  "reg.hint": "無料アカウントでは月 20 枚の写真を評価できます。同じアカウントで PPS Books やほかの ProPhotoSkills アプリも使えます。",
   "reg.newsletter": "ProPhotoSkills のニュースレターをメールで受け取る（任意・いつでも解除可能）。",
   "reg.privacy": "あなたのデータの扱い：",
   "reg.submit": "アカウントを作成",
@@ -1282,7 +1283,7 @@ const ja: Dict = {
   "start.p1": "構図・光・シャープネス・色をそれぞれ点数と理由つきで評価",
   "start.p2": "次の写真のための具体的なアドバイス 3 つ（設定値つき）",
   "start.p3": "写真は保存されません。GPS とシリアル番号は事前に削除されます",
-  "start.plans": "無料：月 3 回の評価 · MemberAbo なら：300 回",
+  "start.plans": "無料：月 20 回の評価 · MemberAbo なら：300 回",
   "consent.title": "写真を評価する前に",
   "consent.text": "評価のため、写真はお使いの端末で縮小され、位置情報やカメラ情報（GPS・シリアル番号）を除いて OpenAI に送信されます（契約相手は OpenAI Ireland、EU 標準契約条項に基づき米国でも処理されます）。OpenAI は学習には使用せず、不正利用の検知のためリクエストを最大 30 日間保存することがあります。写真は保存せず、結果（ご希望の場合は小さなサムネイル）のみ保存します。評価の削除とこの同意の撤回はいつでもできます。",
   "consent.check": "同意します。",
@@ -1400,6 +1401,8 @@ const ja: Dict = {
 
 // v11: alle 8 Sprachen übersetzt (Eric 26.11.: „die Sprachen müssen wir drehen“). Rechtstexte/Konto löschen: de + en, sonst Englisch.
 const T: Partial<Record<Lang, Dict>> = { de, en, fr, it, es, pt, el, ja };
+// v15: Texte für Beispiel-Startansicht, Bildformate und Look-Studio dazumischen (gleiche Schlüssel werden ersetzt)
+for (const [k, d] of Object.entries(TEXTE_V15)) Object.assign(T[k as Lang] ?? {}, d);
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (key: string, vars?: Record<string, string | number>) => string };
 

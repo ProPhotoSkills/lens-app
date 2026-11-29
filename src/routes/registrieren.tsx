@@ -5,7 +5,7 @@ import { FELD, KNOPF, KontoSeite } from "@/components/konto-seite";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 
-// Kostenloses Konto anlegen – wie PPS Books (books-app v22). Free = 3 Bewertungen im Monat.
+// Kostenloses Konto anlegen – wie PPS Books (books-app v22). Free = 20 Bewertungen im Monat (seit v14, Eric 28.11.).
 // Gleiche Konten wie web und Books: wer später das MemberAbo kauft (gleiche E-Mail), ist automatisch Pro.
 // Newsletter nur als freiwilliger, nicht vorausgewählter Haken – wird mit Zeitpunkt im Konto gespeichert.
 export const Route = createFileRoute("/registrieren")({
