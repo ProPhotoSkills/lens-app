@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 
+import { GoogleKnopf } from "@/components/google-knopf";
 import { FELD, KNOPF, KontoSeite } from "@/components/konto-seite";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
@@ -52,6 +53,8 @@ function Registrieren() {
       ) : (
         <>
           <p className="text-sm text-stone-600">{t("reg.hint")}</p>
+          {/* v18: auch hier „Mit Google anmelden“ – legt das Konto beim ersten Mal automatisch an */}
+          <GoogleKnopf weiter={weiter} />
           <form onSubmit={absenden} className="mt-5 space-y-4">
             <label className="block text-sm font-medium text-stone-700">
               {t("auth.email")}

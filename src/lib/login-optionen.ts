@@ -7,4 +7,5 @@
 // https://lens.prophotoskills.workers.dev/** als Redirect-URL eingetragen ist. Dann: true, WEB_VERSION + CACHE hoch, hochladen.
 // In der Android-App bleibt er trotzdem aus (Schalter googleLogin in android-schalter.ts), bis lens-android den
 // Rückweg in die App kann (wie PPS Coach: Custom Tab + com.prophotoskills.lens://auth-callback, neue Android-Version).
-export const GOOGLE_LOGIN = false;
+// v18 (Eric 30.11.: „Ja, bau mal um“): eingeschaltet. Voraussetzung siehe ANLEITUNG_google-login_v1 (Brain 1_web/28_scout).
+export const GOOGLE_LOGIN = true;

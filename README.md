@@ -1,4 +1,9 @@
-# PPS Lens – KI-Foto-Coach (Repo lens-app) · v13
+# PPS Lens – KI-Foto-Coach (Repo lens-app) · v18
+
+> **Neu in v18:** „Mit Google anmelden“ ist eingeschaltet (Anmelden und Registrieren). Gleiche E-Mail = gleiches Konto,
+> Kauf über Digistore hängt an der E-Mail. Vor dem Hochladen in Supabase „Web Login“ Google aktivieren und
+> `https://lens.prophotoskills.workers.dev/**` als Redirect-URL eintragen (Brain 1_web/28_scout/ANLEITUNG_google-login_v1.md).
+> In der Android-App bleibt der Knopf aus (android-schalter googleLogin).
 
 Die App PPS Lens von ProPhotoSkills: Foto wählen, von der KI bewerten lassen, Verlauf ansehen.
 Namen wie PPS Books: Repo **lens-app** (wie books-app), Cloudflare-Worker **lens** → https://lens.prophotoskills.workers.dev (wie books → books.prophotoskills.workers.dev). Tor = Repo/Worker **lens-gate** (wie books-gate).
