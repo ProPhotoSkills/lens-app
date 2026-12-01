@@ -77,7 +77,7 @@ function Verlauf() {
           <Link
             to="/verlauf"
             search={{ id: undefined }}
-            className="inline-flex items-center gap-2 rounded-md bg-white/90 px-3 py-1.5 text-sm font-semibold text-stone-800 shadow-sm hover:bg-white"
+            className="inline-flex items-center gap-2 rounded-[8px] bg-white/90 px-3 py-1.5 text-sm font-semibold text-stone-800 shadow-sm hover:bg-white"
           >
             <ArrowLeft className="h-4 w-4" /> {t("hist.back")}
           </Link>
@@ -90,7 +90,7 @@ function Verlauf() {
                 <button
                   type="button"
                   onClick={() => void eineLoeschen(offen)}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-red-200 bg-white px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-50"
+                  className="inline-flex items-center gap-1.5 rounded-[8px] border border-red-200 bg-white px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-50"
                 >
                   <Trash2 className="h-4 w-4" /> {t("hist.delete")}
                 </button>
@@ -119,9 +119,9 @@ function Verlauf() {
                   <li key={x.id} className="flex items-center gap-3 p-3 sm:gap-4 sm:p-4">
                     <Link to="/verlauf" search={{ id: x.id }} className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
                       {x.thumb ? (
-                        <img src={x.thumb} alt="" className="h-14 w-14 shrink-0 rounded-md object-cover" />
+                        <img src={x.thumb} alt="" className="h-14 w-14 shrink-0 rounded-[8px] object-cover" />
                       ) : (
-                        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md bg-stone-100 text-stone-400">
+                        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[8px] bg-stone-100 text-stone-400">
                           <ImageOff className="h-5 w-5" />
                         </span>
                       )}
@@ -145,7 +145,7 @@ function Verlauf() {
                       onClick={() => void eineLoeschen(x)}
                       title={t("hist.delete")}
                       aria-label={t("hist.delete")}
-                      className="shrink-0 rounded-md p-2 text-stone-400 hover:bg-red-50 hover:text-red-700"
+                      className="shrink-0 rounded-[8px] p-2 text-stone-400 hover:bg-red-50 hover:text-red-700"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -170,7 +170,7 @@ function DeineDaten({ anzahl, nachLoeschen }: { anzahl: number; nachLoeschen: ()
   const [meldung, setMeldung] = useState<string | null>(null);
   const [laeuft, setLaeuft] = useState(false);
   const vorschau = useVorschau();
-  const knopf = "inline-flex w-full items-center justify-center gap-2 rounded-md border px-3 py-2 text-sm font-semibold disabled:opacity-50";
+  const knopf = "inline-flex w-full items-center justify-center gap-2 rounded-[8px] border px-3 py-2 text-sm font-semibold disabled:opacity-50";
 
   async function exportieren() {
     setLaeuft(true);
@@ -230,7 +230,7 @@ function DeineDaten({ anzahl, nachLoeschen }: { anzahl: number; nachLoeschen: ()
           <ShieldOff className="h-4 w-4" /> {t("data.revoke")}
         </button>
       )}
-      {meldung && <p role="status" className="rounded-md bg-stone-100 px-3 py-2 text-sm text-stone-700">{meldung}</p>}
+      {meldung && <p role="status" className="rounded-[8px] bg-stone-100 px-3 py-2 text-sm text-stone-700">{meldung}</p>}
       <p className="text-xs leading-relaxed text-stone-500">{t("data.account")}</p>
       {/* v6: Google Play – Konto-Löschung in der App erreichbar */}
       <Link to="/konto-loeschen" className={`${knopf} border-red-200 bg-white text-red-700 hover:bg-red-50`}>

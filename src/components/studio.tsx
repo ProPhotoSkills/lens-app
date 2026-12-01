@@ -107,7 +107,7 @@ export function Studio({ arbeit, name, empfohlen, startLook, maxKante, istPro, h
   }
 
   const knopf = (an: boolean) =>
-    `rounded-md border px-2.5 py-1.5 text-xs font-medium ${an ? "border-stone-800 bg-stone-800 text-white" : "border-stone-300 bg-white text-stone-700 hover:bg-stone-100"}`;
+    `rounded-[8px] border px-2.5 py-1.5 text-xs font-medium ${an ? "border-stone-800 bg-stone-800 text-white" : "border-stone-300 bg-white text-stone-700 hover:bg-stone-100"}`;
 
   return (
     <div className={`${KARTE} overflow-hidden`}>
@@ -268,7 +268,7 @@ export function Studio({ arbeit, name, empfohlen, startLook, maxKante, istPro, h
             type="button"
             disabled={!arbeit || speichert || fehler}
             onClick={() => void speichern()}
-            className="inline-flex items-center gap-2 rounded-md bg-stone-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-stone-700 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-[8px] bg-stone-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-stone-700 disabled:opacity-50"
           >
             <Download className="h-4 w-4" /> {speichert ? t("studio.saving") : t("studio.save")}
           </button>
@@ -289,9 +289,9 @@ function LookKnopf({ aktiv, titel, farben, schild, onClick }: { aktiv: boolean; 
       type="button"
       aria-pressed={aktiv}
       onClick={onClick}
-      className={`relative w-24 shrink-0 rounded-lg border p-1.5 text-left transition ${aktiv ? "border-stone-800 ring-2 ring-[#f8e800]" : "border-stone-200 hover:border-stone-400"}`}
+      className={`relative w-24 shrink-0 rounded-[12px] border p-1.5 text-left transition ${aktiv ? "border-stone-800 ring-2 ring-[#f8e800]" : "border-stone-200 hover:border-stone-400"}`}
     >
-      <span className="block h-10 w-full rounded-md" style={{ background: `linear-gradient(135deg, ${farben[0]}, ${farben[1]})` }} />
+      <span className="block h-10 w-full rounded-[8px]" style={{ background: `linear-gradient(135deg, ${farben[0]}, ${farben[1]})` }} />
       <span className="mt-1 block text-[10px] font-medium leading-tight text-stone-800">{titel}</span>
       {schild && <span className="absolute -right-1 -top-1.5 rounded-full bg-[#f8e800] px-1.5 py-0.5 text-[9px] font-bold text-stone-900 shadow">{schild}</span>}
     </button>

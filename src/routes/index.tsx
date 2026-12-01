@@ -27,18 +27,19 @@ function Start() {
   const { t } = useI18n();
   const { bereit, session } = useAuth();
   if (bereit && session) return <Coach />;
-  return <Rahmen untertitel={t("start.sub")}>{bereit && <BeispielStart />}</Rahmen>;
+  if (!bereit) return <Rahmen untertitel={t("start.about")}>{null}</Rahmen>;
+  return <BeispielStart />;
 }
 
 type Modus = "bewertung" | "studio";
 
-/** v15: Umschalter KI-Bewertung | Look-Studio */
+/** v15: Umschalter KI-Bewertung | Look-Studio · v20: PPS UI-Standard – gelbe Fläche, aktiv schwarz, volle Breite der rechten Spalte */
 function ModusWahl({ modus, setModus }: { modus: Modus; setModus: (m: Modus) => void }) {
   const { t } = useI18n();
   const k = (an: boolean) =>
-    `inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold transition ${an ? "bg-stone-800 text-white shadow" : "text-stone-700 hover:bg-white"}`;
+    `inline-flex flex-1 items-center justify-center gap-1.5 rounded-[8px] px-3 py-2 text-sm font-bold transition ${an ? "bg-[#111] text-white shadow" : "text-stone-900 hover:bg-black/5"}`;
   return (
-    <div className="inline-flex rounded-lg border border-stone-200 bg-white/80 p-1 shadow-sm backdrop-blur-sm" role="tablist">
+    <div className="flex w-full rounded-[12px] bg-[#f8e800] p-[5px] shadow-[0_10px_24px_rgba(0,0,0,0.18)]" role="tablist">
       <button type="button" role="tab" aria-selected={modus === "bewertung"} onClick={() => setModus("bewertung")} className={k(modus === "bewertung")}>
         <Sparkles className="h-4 w-4" /> {t("mode.rate")}
       </button>
@@ -53,7 +54,7 @@ function ModusWahl({ modus, setModus }: { modus: Modus; setModus: (m: Modus) => 
 function BeispielSchild() {
   const { t } = useI18n();
   return (
-    <div className="flex items-start gap-2 rounded-xl border border-stone-300 bg-[#fffbd1]/95 p-3 text-sm text-stone-800 shadow-lg">
+    <div className="flex items-start gap-2 rounded-[12px] border border-stone-300 bg-[#fffbd1]/95 p-3 text-sm text-stone-800 shadow-lg">
       <span className="shrink-0 rounded-full bg-[#f8e800] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-stone-900">{t("beispiel.badge")}</span>
       <span>{t("beispiel.right")}</span>
     </div>
@@ -102,19 +103,19 @@ function BeispielStart() {
         <Installieren />
       </div>
       <div className="mt-4 flex flex-wrap gap-3">
-        <Link to="/anmelden" search={{ weiter: undefined }} className="inline-flex items-center rounded-md bg-stone-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-stone-700">
+        <Link to="/anmelden" search={{ weiter: undefined }} className="inline-flex items-center rounded-[8px] bg-stone-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-stone-700">
           {t("auth.login")}
         </Link>
-        <Link to="/registrieren" search={{ weiter: undefined }} className="inline-flex items-center rounded-md border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-stone-800 hover:bg-stone-100">
+        <Link to="/registrieren" search={{ weiter: undefined }} className="inline-flex items-center rounded-[8px] border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-stone-800 hover:bg-stone-100">
           {t("auth.register")}
         </Link>
       </div>
     </div>
   );
   return (
+    <Rahmen untertitel={t("start.about")} rechts={<ModusWahl modus={modus} setModus={setModus} />}>
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
       <div className="min-w-0 space-y-4 lg:col-span-2">
-        <ModusWahl modus={modus} setModus={setModus} />
         {modus === "studio" ? (
           <Studio arbeit={arbeit} name="heli-beispiel.jpg" empfohlen={e.preset} startLook={look} maxKante={2048} istPro={false} />
         ) : (
@@ -135,6 +136,7 @@ function BeispielStart() {
         />
       </aside>
     </div>
+    </Rahmen>
   );
 }
 
@@ -250,7 +252,7 @@ function Coach() {
   }
 
   return (
-    <Rahmen>
+    <Rahmen untertitel={t("start.about")} rechts={<ModusWahl modus={modus} setModus={setModus} />}>
       {/* v9: Plan + Kontingent als kleiner Kasten oben rechts (Eric 26.11.) */}
       <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
         <Installieren />
@@ -269,7 +271,6 @@ function Coach() {
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <div className="min-w-0 space-y-4 lg:col-span-2">
-          <ModusWahl modus={modus} setModus={setModus} />
           {/* v15: Look-Studio – mit eigenem Foto, sonst am Beispielfoto */}
           {modus === "studio" && (
             <Studio
@@ -303,7 +304,7 @@ function Coach() {
               <p className="text-sm text-red-700">
                 {standFehler === "offline" ? t("err.offline") : standFehler === "anmeldung" ? t("err.login") : t("err.generic", { f: standFehler ?? "" })}
               </p>
-              <button type="button" onClick={() => void laden()} className="inline-flex items-center gap-2 rounded-md bg-stone-800 px-4 py-2 text-sm font-semibold text-white hover:bg-stone-700">
+              <button type="button" onClick={() => void laden()} className="inline-flex items-center gap-2 rounded-[8px] bg-stone-800 px-4 py-2 text-sm font-semibold text-white hover:bg-stone-700">
                 <RotateCcw className="h-4 w-4" /> {t("coach.retry")}
               </button>
             </div>
@@ -314,7 +315,7 @@ function Coach() {
           ) : !foto && leer && stand ? (
             <div className="space-y-2">
               <KontingentKarte limit={stand.limit} />
-              <p className="rounded-md bg-white/90 px-3 py-2 text-xs text-stone-600">{t("coach.resetOn", { d: naechsterMonat(lang) })}</p>
+              <p className="rounded-[8px] bg-white/90 px-3 py-2 text-xs text-stone-600">{t("coach.resetOn", { d: naechsterMonat(lang) })}</p>
             </div>
           ) : !foto ? (
             <button
@@ -377,7 +378,7 @@ function Coach() {
                   type="button"
                   disabled={!rechte || laeuft || !einwilligung || leer}
                   onClick={() => void bewerten()}
-                  className="inline-flex items-center gap-2 rounded-md bg-stone-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-stone-700 disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-[8px] bg-stone-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-stone-700 disabled:opacity-50"
                 >
                   <Sparkles className="h-4 w-4" /> {laeuft ? t("coach.rating") : t("coach.rate")}
                 </button>
@@ -385,7 +386,7 @@ function Coach() {
                   type="button"
                   disabled={laeuft}
                   onClick={neu}
-                  className="inline-flex items-center gap-2 rounded-md border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-800 hover:bg-stone-100 disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-[8px] border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-800 hover:bg-stone-100 disabled:opacity-50"
                 >
                   <RotateCcw className="h-4 w-4" /> {t("coach.other")}
                 </button>
@@ -397,7 +398,7 @@ function Coach() {
             <button
               type="button"
               onClick={neu}
-              className="inline-flex items-center gap-2 rounded-md bg-stone-800 px-5 py-2.5 text-sm font-semibold text-white shadow-lg hover:bg-stone-700"
+              className="inline-flex items-center gap-2 rounded-[8px] bg-stone-800 px-5 py-2.5 text-sm font-semibold text-white shadow-lg hover:bg-stone-700"
             >
               <ImagePlus className="h-4 w-4" /> {t("coach.other")}
             </button>
@@ -408,7 +409,7 @@ function Coach() {
 
           {meldung?.art === "kontingent" && !leer && <KontingentKarte limit={meldung.limit} />}
           {meldung && meldung.art !== "kontingent" && (
-            <p role="status" className={`rounded-md px-4 py-3 text-sm shadow ${meldung.art === "ok" ? "bg-green-50 text-green-800" : "bg-red-50 text-red-700"}`}>
+            <p role="status" className={`rounded-[8px] px-4 py-3 text-sm shadow ${meldung.art === "ok" ? "bg-green-50 text-green-800" : "bg-red-50 text-red-700"}`}>
               {meldung.text}{" "}
               {meldung.art === "ok" && (
                 <Link to="/verlauf" search={{ id: undefined }} className="font-semibold underline underline-offset-2">

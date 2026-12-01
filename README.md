@@ -1,5 +1,13 @@
-# PPS Lens – KI-Foto-Coach (Repo lens-app) · v18
+# PPS Lens – KI-Foto-Coach (Repo lens-app) · v21
 
+> **Neu in v21 (Eric 01.12., „Scout ist Chef“):** Kopfleiste so niedrig wie Scout (Logo 28/22 px), Abstand nach oben wie Scout,
+> Kopfblock kompakter (Titel 48/40 px, Text 13 px, engerer Zeilenabstand), Version unten dezent statt gelbem Schild.
+>
+> **Neu in v20 (Eric 01.12.: „alle Apps so wie Scout“):** Aussehen nach PPS UI-Standard v1 (Brain 15_PPS_CI/UI).
+> Kopf im Raster: links Lens-Icon + gelbes „Lens“ + Satz-Feld (erklärt, was Lens kann, 8 Sprachen, Schlüssel `start.about`),
+> rechts der Umschalter KI-Bewertung / Look-Studio (gelbe Fläche, aktiv schwarz). Eine Rundung 12 px, Knöpfe 8 px,
+> dunkle Fußzeile mit gelber Versions-Marke „Lens v20“. Funktionen unverändert. Service-Worker-Cache `pps-lens-v20`.
+>
 > **Neu in v18:** „Mit Google anmelden“ ist eingeschaltet (Anmelden und Registrieren). Gleiche E-Mail = gleiches Konto,
 > Kauf über Digistore hängt an der E-Mail. Vor dem Hochladen in Supabase „Web Login“ Google aktivieren und
 > `https://lens.prophotoskills.workers.dev/**` als Redirect-URL eintragen (Brain 1_web/28_scout/ANLEITUNG_google-login_v1.md).

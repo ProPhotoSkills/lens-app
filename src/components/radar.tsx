@@ -63,7 +63,7 @@ export function SkillRadar({ liste }: { liste: VerlaufEintrag[] }) {
           );
         })}
       </svg>
-      <p className="mt-2 rounded-md bg-[#fffbd1] px-3 py-2 text-xs text-stone-700">{t("radar.focus", { kat: kurz(schwach) })}</p>
+      <p className="mt-2 rounded-[8px] bg-[#fffbd1] px-3 py-2 text-xs text-stone-700">{t("radar.focus", { kat: kurz(schwach) })}</p>
 
       {reihe.length > 1 && (
         <div className="mt-4">

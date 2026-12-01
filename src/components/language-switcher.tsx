@@ -23,13 +23,13 @@ export function LanguageSwitcher() {
         onClick={() => setOpen(!open)}
         aria-label={t("lang.label")}
         aria-expanded={open}
-        className="inline-flex items-center gap-1.5 rounded-md border border-black/15 bg-black/5 px-2 py-1.5 transition hover:bg-black/10"
+        className="inline-flex items-center gap-1.5 rounded-[8px] border border-black/15 bg-black/5 px-2 py-1 transition hover:bg-black/10"
       >
         <img src={current.flag} alt="" className="h-3.5 w-5 rounded-sm object-cover" />
         <span className="text-xs font-semibold uppercase tracking-wider text-stone-900/90">{current.code}</span>
       </button>
       {open && (
-        <ul className="absolute right-0 z-50 mt-1 min-w-[10rem] overflow-hidden rounded-md border border-border bg-popover py-1 text-popover-foreground shadow-xl">
+        <ul className="absolute right-0 z-50 mt-1 min-w-[10rem] overflow-hidden rounded-[8px] border border-border bg-popover py-1 text-popover-foreground shadow-xl">
           {LANGS.map((l) => (
             <li key={l.code}>
               <button

@@ -96,13 +96,13 @@ function KontoLoeschen() {
         <Link to="/" className="mb-4 flex w-fit items-center gap-1.5 text-sm text-stone-600 hover:text-stone-900">
           <ArrowLeft className="h-4 w-4" /> {t("auth.back")}
         </Link>
-        <h1 className="inline-flex items-center gap-2 rounded-md bg-[#f8e800] px-2.5 py-1 text-xl font-bold text-stone-800 sm:text-2xl">
+        <h1 className="inline-flex items-center gap-2 rounded-[8px] bg-[#f8e800] px-2.5 py-1 text-xl font-bold text-stone-800 sm:text-2xl">
           <Trash2 className="h-5 w-5" /> {x.titel}
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-stone-700">{x.intro}</p>
         <h2 className="mt-6 text-base font-bold text-stone-900">{x.schritteTitel}</h2>
         {liste(x.schritte, true)}
-        <a href={href} className="mt-4 inline-flex items-center gap-2 rounded-md bg-red-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-800">
+        <a href={href} className="mt-4 inline-flex items-center gap-2 rounded-[8px] bg-red-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-800">
           <Mail className="h-4 w-4" /> {x.knopf}
         </a>
         <h2 className="mt-6 text-base font-bold text-stone-900">{x.wasTitel}</h2>

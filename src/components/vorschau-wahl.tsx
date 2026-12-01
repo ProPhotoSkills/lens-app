@@ -14,7 +14,7 @@ export function VorschauOptionen({ wert, onWahl }: { wert: boolean | null; onWah
         type="button"
         onClick={() => onWahl(v)}
         aria-pressed={an}
-        className={`flex w-full items-start gap-3 rounded-lg border-2 p-3 text-left transition ${an ? "border-stone-800 bg-[#fffbd1]" : "border-stone-200 bg-white hover:border-stone-400"}`}
+        className={`flex w-full items-start gap-3 rounded-[12px] border-2 p-3 text-left transition ${an ? "border-stone-800 bg-[#fffbd1]" : "border-stone-200 bg-white hover:border-stone-400"}`}
       >
         <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${v ? "bg-[#f8e800]" : "bg-stone-200"}`}>
           <Icon className="h-4 w-4 text-stone-900" />
@@ -38,7 +38,7 @@ export function VorschauOptionen({ wert, onWahl }: { wert: boolean | null; onWah
 export function VorschauKarte() {
   const { t } = useI18n();
   return (
-    <div className="rounded-xl border border-amber-300 bg-white/95 p-5 shadow-lg">
+    <div className="rounded-[12px] border border-amber-300 bg-white/95 p-5 shadow-lg">
       <div className="font-semibold text-stone-900">{t("vorschau.title")}</div>
       <p className="mt-1 mb-3 text-sm text-stone-600">{t("vorschau.hint")}</p>
       <VorschauOptionen wert={null} onWahl={setzeVorschau} />

@@ -1,9 +1,10 @@
-// v15/v16 – neue Texte für Startansicht mit Beispiel, Bild-Eingang (Formate/Grenzen) und Look-Studio, alle 8 Sprachen.
+// v20: "start.about" = Satz-Feld oben (ausführlicher, PPS UI-Standard). v15/v16 – neue Texte für Startansicht mit Beispiel, Bild-Eingang (Formate/Grenzen) und Look-Studio, alle 8 Sprachen.
 // Werden in i18n.tsx in die Wörterbücher gemischt (gleiche Schlüssel überschreiben: err.format, score.presetSoon).
 
 type Dict = Record<string, string>;
 
 const de: Dict = {
+  "start.about": "Dein KI-Foto-Coach: Foto hochladen und eine ehrliche Bewertung bekommen, mit Punktzahl, Stärken und konkreten Tipps für dein nächstes Bild. Im Look-Studio probierst du passende Looks direkt an deinem Foto aus. Im Verlauf findest du alle Bewertungen wieder.",
   "mode.rate": "KI-Bewertung",
   "mode.studio": "Look-Studio",
   "beispiel.badge": "Beispiel",
@@ -70,6 +71,7 @@ const de: Dict = {
 };
 
 const en: Dict = {
+  "start.about": "Your AI photo coach: upload a photo and get an honest review with a score, strengths and concrete tips for your next shot. In the Look Studio you try matching looks right on your photo. Your history keeps all your reviews.",
   "mode.rate": "AI review",
   "mode.studio": "Look Studio",
   "beispiel.badge": "Example",
@@ -136,6 +138,7 @@ const en: Dict = {
 };
 
 const fr: Dict = {
+  "start.about": "Ton coach photo IA : charge une photo et reçois une évaluation honnête avec une note, des points forts et des conseils concrets pour ta prochaine image. Dans le Look Studio, tu essaies des looks directement sur ta photo. L’historique garde toutes tes évaluations.",
   "mode.rate": "Évaluation IA",
   "mode.studio": "Look Studio",
   "beispiel.badge": "Exemple",
@@ -202,6 +205,7 @@ const fr: Dict = {
 };
 
 const it: Dict = {
+  "start.about": "Il tuo coach fotografico IA: carica una foto e ricevi una valutazione onesta con punteggio, punti di forza e consigli concreti per il prossimo scatto. Nel Look Studio provi i look direttamente sulla tua foto. Nella cronologia ritrovi tutte le valutazioni.",
   "mode.rate": "Valutazione IA",
   "mode.studio": "Look Studio",
   "beispiel.badge": "Esempio",
@@ -268,6 +272,7 @@ const it: Dict = {
 };
 
 const es: Dict = {
+  "start.about": "Tu coach fotográfico con IA: sube una foto y recibe una valoración honesta con puntuación, puntos fuertes y consejos concretos para tu próxima imagen. En el Look Studio pruebas looks directamente en tu foto. En el historial encuentras todas tus valoraciones.",
   "mode.rate": "Valoración IA",
   "mode.studio": "Look Studio",
   "beispiel.badge": "Ejemplo",
@@ -334,6 +339,7 @@ const es: Dict = {
 };
 
 const pt: Dict = {
+  "start.about": "O teu coach fotográfico com IA: carrega uma foto e recebe uma avaliação honesta com pontuação, pontos fortes e dicas concretas para a tua próxima imagem. No Look Studio experimentas looks diretamente na tua foto. No histórico encontras todas as avaliações.",
   "mode.rate": "Avaliação IA",
   "mode.studio": "Look Studio",
   "beispiel.badge": "Exemplo",
@@ -400,6 +406,7 @@ const pt: Dict = {
 };
 
 const el: Dict = {
+  "start.about": "Ο AI προπονητής φωτογραφίας σου: ανέβασε μια φωτογραφία και πάρε ειλικρινή αξιολόγηση με βαθμό, δυνατά σημεία και συγκεκριμένες συμβουλές για την επόμενη λήψη. Στο Look Studio δοκιμάζεις look απευθείας στη φωτογραφία σου. Στο ιστορικό βρίσκεις όλες τις αξιολογήσεις.",
   "mode.rate": "Αξιολόγηση AI",
   "mode.studio": "Look Studio",
   "beispiel.badge": "Παράδειγμα",
@@ -466,6 +473,7 @@ const el: Dict = {
 };
 
 const ja: Dict = {
+  "start.about": "あなたの AI 写真コーチ：写真をアップロードすると、スコア・良い点・次の一枚に役立つ具体的なアドバイス付きで率直に評価します。ルックスタジオでは写真にそのままルックを試せます。履歴ですべての評価を見返せます。",
   "mode.rate": "AI 評価",
   "mode.studio": "ルックスタジオ",
   "beispiel.badge": "サンプル",

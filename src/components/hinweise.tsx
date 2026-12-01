@@ -56,12 +56,12 @@ export function EinwilligungKarte() {
         <input type="checkbox" checked={ja} onChange={(e) => setJa(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-stone-800" />
         <span>{t("consent.check")}</span>
       </label>
-      {fehler && <p className="mt-3 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{fehler}</p>}
+      {fehler && <p className="mt-3 rounded-[8px] bg-red-50 px-3 py-2 text-sm text-red-700">{fehler}</p>}
       <button
         type="button"
         disabled={!ja || laeuft || wahl === null}
         onClick={() => void speichern()}
-        className="mt-4 inline-flex items-center justify-center rounded-md bg-stone-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-stone-700 disabled:opacity-50"
+        className="mt-4 inline-flex items-center justify-center rounded-[8px] bg-stone-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-stone-700 disabled:opacity-50"
       >
         {laeuft ? t("auth.busy") : t("consent.save")}
       </button>
@@ -86,7 +86,7 @@ export function KontingentKarte({ limit }: { limit: number }) {
               href={PRO_URL}
               target="_blank"
               rel="noreferrer"
-              className="mt-3 inline-flex items-center gap-2 rounded-md bg-[#f8e800] px-4 py-2 text-sm font-bold text-stone-900 hover:brightness-95"
+              className="mt-3 inline-flex items-center gap-2 rounded-[8px] bg-[#f8e800] px-4 py-2 text-sm font-bold text-stone-900 hover:brightness-95"
             >
               <Crown className="h-4 w-4" /> {t("err.upgradeBtn")}
             </a>
@@ -104,7 +104,7 @@ export function Kontingent() {
   const frei = Math.max(0, stand.limit - stand.genutzt);
   // v9: kleiner Kasten oben rechts (Eric 26.11.: „Free 0 von 3 … rechts hin in einem Block“)
   return (
-    <div className={`rounded-lg border px-3 py-2 text-right shadow-sm ${frei ? "border-stone-300 bg-white/95" : "border-rose-300 bg-rose-50"}`}>
+    <div className={`rounded-[12px] border px-3 py-2 text-right shadow-sm ${frei ? "border-stone-300 bg-white/95" : "border-rose-300 bg-rose-50"}`}>
       <div className="flex items-center justify-end gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-stone-500">
         {t("quota.plan")}
         <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[11px] ${stand.plan === "pro" ? "bg-[#f8e800] text-stone-900" : "bg-stone-800 text-white"}`}>

@@ -15,9 +15,9 @@ export function Rechtsseite({ texte }: { texte: Record<"de" | "en", Rechtstext> 
         <Link to="/" className="mb-4 flex w-fit items-center gap-1.5 text-sm text-stone-600 hover:text-stone-900">
           <ArrowLeft className="h-4 w-4" /> {t("auth.back")}
         </Link>
-        <h1 className="inline-block rounded-md bg-[#f8e800] px-2.5 py-1 text-xl font-bold text-stone-800 sm:text-2xl">{x.titel}</h1>
+        <h1 className="inline-block rounded-[8px] bg-[#f8e800] px-2.5 py-1 text-xl font-bold text-stone-800 sm:text-2xl">{x.titel}</h1>
         <p className="mt-2 text-xs text-stone-500">{t("legal.stand", { d: RECHT_STAND })}</p>
-        <p className="mt-4 flex gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+        <p className="mt-4 flex gap-2 rounded-[8px] border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
           <Info className="mt-0.5 h-4 w-4 shrink-0" /> {t("legal.draft")}
         </p>
         <p className="mt-4 text-sm leading-relaxed text-stone-700">{x.einleitung}</p>

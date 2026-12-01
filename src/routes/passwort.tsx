@@ -41,16 +41,16 @@ function Passwort() {
   return (
     <KontoSeite titel={t("auth.newTitle")}>
       {fertig ? (
-        <p className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-800">{t("auth.saved")}</p>
+        <p className="rounded-[8px] bg-green-50 px-3 py-2 text-sm text-green-800">{t("auth.saved")}</p>
       ) : ungueltig ? (
-        <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{t("auth.linkInvalid")}</p>
+        <p className="rounded-[8px] bg-red-50 px-3 py-2 text-sm text-red-700">{t("auth.linkInvalid")}</p>
       ) : (
         <form onSubmit={speichern} className="space-y-4">
           <label className="block text-sm font-medium text-stone-700">
             {t("auth.newPassword")}
             <input type="password" required minLength={8} autoComplete="new-password" value={passwort} onChange={(e) => setPasswort(e.target.value)} className={FELD} />
           </label>
-          {fehler && <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{fehler}</p>}
+          {fehler && <p className="rounded-[8px] bg-red-50 px-3 py-2 text-sm text-red-700">{fehler}</p>}
           <button type="submit" disabled={laeuft || !session} className={KNOPF}>
             {laeuft ? t("auth.busy") : t("auth.save")}
           </button>

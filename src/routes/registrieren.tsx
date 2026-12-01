@@ -49,7 +49,7 @@ function Registrieren() {
   return (
     <KontoSeite titel={t("reg.title")}>
       {fertig ? (
-        <p role="status" className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-800">{t("reg.confirm")}</p>
+        <p role="status" className="rounded-[8px] bg-green-50 px-3 py-2 text-sm text-green-800">{t("reg.confirm")}</p>
       ) : (
         <>
           <p className="text-sm text-stone-600">{t("reg.hint")}</p>
@@ -78,7 +78,7 @@ function Registrieren() {
               {t("reg.terms")}{" "}
               <Link to="/nutzungsbedingungen" className="underline underline-offset-2 hover:text-stone-800">{t("legal.terms")}</Link>.
             </p>
-            {fehler && <p role="status" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{fehler}</p>}
+            {fehler && <p role="status" className="rounded-[8px] bg-red-50 px-3 py-2 text-sm text-red-700">{fehler}</p>}
             <button type="submit" disabled={laeuft} className={KNOPF}>
               {laeuft ? t("auth.busy") : t("reg.submit")}
             </button>
