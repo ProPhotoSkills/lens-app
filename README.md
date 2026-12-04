@@ -1,4 +1,10 @@
-# PPS Lens – KI-Foto-Coach (Repo lens-app) · v21
+# PPS Lens – KI-Foto-Coach (Repo lens-app) · v22
+
+> **Neu in v24 (Eric 04.12.):** Tab-Titel der Startseite „PPS Lens – dein KI-Guide für bessere Bilder“, folgt der Sprache (8 Sprachen, `src/lib/titel.ts`). Auch og:title, Beschreibung und Manifest-Name. Unterseiten (Verlauf, Anmelden …) behalten ihren Titel.
+
+> **Neu in v23 (Eric 04.12.: Handy-Leiste wie Scout v21, PPS UI-Standard v4):** Auf dem Handy (unter 640 px) steht unten eine feste Leiste: KI-Bewertung · Look-Studio · **Foto** (gelber Knopf in der Mitte, öffnet die Foto-Auswahl; abgemeldet → Anmelden) · Verlauf · Konto. Der Umschalter oben ist auf dem Handy ausgeblendet. Neue Dateien: `src/components/unten-leiste.tsx`, `src/components/lens-leiste.tsx`, `src/lib/modus.ts`. Am Desktop unverändert.
+
+> **Neu in v22 (Eric 04.12., PPS UI-Standard v3 wie Scout v20):** Kopfleiste mit App-Marke (Lens-Icon 44/34 px, „Lens“ dunkel, ProPhotoSkills-Logo daneben bzw. auf dem Handy mit „by“ darunter), großer gelber Titel unten entfällt, alle Abstände zwischen Kästen 20 px. Kopfleiste 61 px (Handy 51 px). Service-Worker-Cache pps-lens-v22.
 
 > **Neu in v21 (Eric 01.12., „Scout ist Chef“):** Kopfleiste so niedrig wie Scout (Logo 28/22 px), Abstand nach oben wie Scout,
 > Kopfblock kompakter (Titel 48/40 px, Text 13 px, engerer Zeilenabstand), Version unten dezent statt gelbem Schild.

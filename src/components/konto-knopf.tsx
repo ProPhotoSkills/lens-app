@@ -14,9 +14,11 @@ export function KontoKnopf() {
       <Link
         to="/anmelden"
         search={{ weiter: undefined }}
-        className="inline-flex items-center gap-1.5 rounded-full bg-black/80 px-3 py-1 text-xs font-semibold text-white hover:bg-black"
+        title={t("auth.login")}
+        className="inline-flex h-6 items-center gap-1.5 rounded-full bg-black/80 px-2 py-1 text-xs font-semibold text-white hover:bg-black sm:px-3"
       >
-        <LogIn className="h-3.5 w-3.5" /> {t("auth.login")}
+        {/* v22: auf dem Handy nur das Icon (UI-Standard v3) */}
+        <LogIn className="h-3.5 w-3.5" /> <span className="hidden sm:inline">{t("auth.login")}</span>
       </Link>
     );
   }

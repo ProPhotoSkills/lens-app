@@ -15,23 +15,26 @@ import { bewerte, type Ergebnis } from "@/lib/lens";
 import { useStand } from "@/lib/stand";
 import { VorschauKarte } from "@/components/vorschau-wahl";
 import { useVorschau } from "@/lib/vorschau";
+import { useModus, type Modus } from "@/lib/modus";
+import { TITEL_DE, useTitelMitSlogan } from "@/lib/titel";
+import { LENS_FOTO } from "@/components/lens-leiste";
 
 // Startseite: nicht angemeldet → kurze Vorstellung + Anmelden/Registrieren · angemeldet → KI-Foto-Coach
 // (Tab „KI-Foto-Coach“ aus DUMMY_pps-lens_v2.html; Beispielbilder, Portfolio-Knopf und Challenge-Knopf entfallen im MVP)
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "PPS Lens – KI-Foto-Coach" }] }),
+  head: () => ({ meta: [{ title: TITEL_DE }] }),
   component: Start,
 });
 
 function Start() {
   const { t } = useI18n();
+  useTitelMitSlogan(); // v24
   const { bereit, session } = useAuth();
   if (bereit && session) return <Coach />;
   if (!bereit) return <Rahmen untertitel={t("start.about")}>{null}</Rahmen>;
   return <BeispielStart />;
 }
 
-type Modus = "bewertung" | "studio";
 
 /** v15: Umschalter KI-Bewertung | Look-Studio · v20: PPS UI-Standard – gelbe Fläche, aktiv schwarz, volle Breite der rechten Spalte */
 function ModusWahl({ modus, setModus }: { modus: Modus; setModus: (m: Modus) => void }) {
@@ -80,7 +83,7 @@ function useBeispielArbeit(aktiv: boolean): HTMLCanvasElement | null {
 /** v15 Startansicht Variante 2 (Eric 28.11.): alle Felder sofort sichtbar – Beispielfoto mit Beispiel-Bewertung, Anmelden im Fotofeld */
 function BeispielStart() {
   const { t, lang } = useI18n();
-  const [modus, setModus] = useState<Modus>("bewertung");
+  const [modus, setModus] = useModus(); // v23: gemeinsam mit der Handy-Leiste
   const [look, setLook] = useState<number | undefined>(undefined);
   const e = beispielErgebnis(lang);
   const arbeit = useBeispielArbeit(modus === "studio");
@@ -115,7 +118,7 @@ function BeispielStart() {
   return (
     <Rahmen untertitel={t("start.about")} rechts={<ModusWahl modus={modus} setModus={setModus} />}>
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-      <div className="min-w-0 space-y-4 lg:col-span-2">
+      <div className="min-w-0 space-y-5 lg:col-span-2">
         {modus === "studio" ? (
           <Studio arbeit={arbeit} name="heli-beispiel.jpg" empfohlen={e.preset} startLook={look} maxKante={2048} istPro={false} />
         ) : (
@@ -124,7 +127,7 @@ function BeispielStart() {
         {anmelden}
         {modus === "bewertung" && <HistogrammKarte src={BEISPIEL_BILD} />}
       </div>
-      <aside className="min-w-0 space-y-4">
+      <aside className="min-w-0 space-y-5">
         <BeispielSchild />
         <Bewertung
           e={e}
@@ -163,9 +166,15 @@ function Coach() {
   const [ergebnis, setErgebnis] = useState<Ergebnis | null>(null);
   const [meldung, setMeldung] = useState<Meldung | null>(null);
   const [ziehen, setZiehen] = useState(false);
-  const [modus, setModus] = useState<Modus>("bewertung"); // v15
+  const [modus, setModus] = useModus(); // v23: gemeinsam mit der Handy-Leiste // v15
   const [studioLook, setStudioLook] = useState<number | undefined>(undefined);
   const beispielArbeit = useBeispielArbeit(!foto && modus === "studio");
+  // v23: gelber Foto-Knopf der Handy-Leiste öffnet die Foto-Auswahl
+  useEffect(() => {
+    const f = () => eingabe.current?.click();
+    window.addEventListener(LENS_FOTO, f);
+    return () => window.removeEventListener(LENS_FOTO, f);
+  }, []);
 
   const einwilligung = !!stand?.einwilligung;
   const leer = !!stand && stand.genutzt >= stand.limit; // Kontingent für diesen Monat aufgebraucht
@@ -270,7 +279,7 @@ function Coach() {
       />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        <div className="min-w-0 space-y-4 lg:col-span-2">
+        <div className="min-w-0 space-y-5 lg:col-span-2">
           {/* v15: Look-Studio – mit eigenem Foto, sonst am Beispielfoto */}
           {modus === "studio" && (
             <Studio

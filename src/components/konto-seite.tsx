@@ -18,7 +18,7 @@ export function KontoSeite({ titel, children }: { titel: string; children: React
           <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/35" />
           <div className="relative mx-auto flex max-w-6xl justify-center px-4 py-12 sm:py-20">
             <div className="w-full max-w-md rounded-[12px] border border-stone-200 bg-white/95 p-6 shadow-lg backdrop-blur-sm sm:p-8">
-              <h1 className="inline-block rounded-[8px] bg-[#f8e800] px-2.5 py-1 text-xl font-bold text-stone-800 sm:text-2xl">{titel}</h1>
+              <h2 className="m-0 inline-block rounded-[8px] bg-[#f8e800] px-2.5 py-1 text-xl font-bold text-stone-800 sm:text-2xl">{titel}</h2>
               <div className="mt-5">{children}</div>
             </div>
           </div>

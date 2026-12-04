@@ -36,7 +36,7 @@ export const Route = createRootRoute({
       // Statusleiste und Anmelden/Sprachen sind auf dem Handy nicht antippbar (Eric 15.11.)
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "PPS Lens" },
-      { name: "description", content: "PPS Lens – der KI-Foto-Coach von ProPhotoSkills: Foto hochladen, ehrliche Bewertung und konkrete Tipps bekommen." },
+      { name: "description", content: "PPS Lens – dein KI-Guide für bessere Bilder: Foto hochladen, ehrliche Bewertung und konkrete Tipps bekommen." },
       { name: "author", content: "ProPhotoSkills" },
       // v17 (Eric 29.11.: „Ja, freigeben wie Books“): für Suchmaschinen freigegeben, wie books-app v21
       { name: "robots", content: "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" },
@@ -46,7 +46,7 @@ export const Route = createRootRoute({
       { name: "google-site-verification", content: "OdrrEUODlh4M0GZaT-aN0mNDcbph48d1-5XrqDUL3Ek" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "PPS Lens" },
-      { property: "og:title", content: "PPS Lens – KI-Foto-Coach von ProPhotoSkills" },
+      { property: "og:title", content: "PPS Lens – dein KI-Guide für bessere Bilder" }, // v24
       { property: "og:description", content: "Foto hochladen, ehrliche Bewertung und konkrete Tipps bekommen. Mit Look-Studio direkt im Browser." },
       { property: "og:url", content: "https://lens.prophotoskills.workers.dev/" },
       { property: "og:image", content: "https://lens.prophotoskills.workers.dev/icon-512.png" },

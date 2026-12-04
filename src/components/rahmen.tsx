@@ -14,7 +14,7 @@ export const YELLOW = "#f8e800";
 export const KARTE = "rounded-[12px] border border-stone-200 bg-white/95 shadow-[0_10px_24px_rgba(0,0,0,0.18)] backdrop-blur-sm";
 
 /** Seitenrahmen wie PPS Books: gelber PPS-Kopf, Heli-Hintergrund, großes gelbes „Lens“, Fußzeile. */
-/** v21: kompakter, Abstand oben wie Scout (Scout ist Vorbild) · v20 (PPS UI-Standard v1): Kopfbereich im Raster 2 : 1 – links Icon + „Lens“ + Satz-Feld, rechts optional der Umschalter (`rechts`). */
+/** v22: UI-Standard v3 – App-Name steht in der Kopfleiste (AppMarke), kein großer Titel mehr; alle Abstände 20 px · v21: kompakter, Abstand oben wie Scout (Scout ist Vorbild) · v20 (PPS UI-Standard v1): Kopfbereich im Raster 2 : 1 – links Icon + „Lens“ + Satz-Feld, rechts optional der Umschalter (`rechts`). */
 export function Rahmen({ untertitel, rechts, children }: { untertitel?: string; rechts?: ReactNode; children: ReactNode }) {
   const { session } = useAuth();
   return (
@@ -35,25 +35,19 @@ export function Rahmen({ untertitel, rechts, children }: { untertitel?: string; 
         >
           <div className="absolute inset-0 bg-white/20" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/35" />
-          <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6 sm:pt-6">
-            <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-3 lg:gap-5">
-              <div className={`flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5 ${rechts ? "lg:col-span-2" : "lg:col-span-3"}`}>
-                <h1
-                  className="flex shrink-0 items-center gap-3 text-[40px] font-extrabold leading-none tracking-tight sm:text-[48px]"
-                  style={{ textShadow: "0 2px 18px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.35)" }}
-                >
-                  <img src="/icon-192.png" alt="" width={50} height={50} className="h-[36px] w-[36px] rounded-[22%] shadow-[0_2px_10px_rgba(0,0,0,0.35)] sm:h-[43px] sm:w-[43px]" />
-                  <span style={{ color: YELLOW }}>Lens</span>
-                </h1>
+          <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-5 sm:px-6">
+            {(untertitel || rechts) && (
+              <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-3">
                 {untertitel && (
-                  <p className="w-full min-w-0 flex-1 rounded-[12px] bg-white/85 px-3 py-2 text-[13px] font-medium leading-[1.35] text-stone-900 shadow-sm">
+                  <p className={`w-full min-w-0 rounded-[12px] bg-white/85 px-3 py-2 text-[13px] font-medium leading-[1.35] text-stone-900 shadow-sm ${rechts ? "lg:col-span-2" : "lg:col-span-3"}`}>
                     {untertitel}
                   </p>
                 )}
+                {/* v23: Umschalter auf dem Handy aus – steckt dort in der Leiste unten */}
+                {rechts && <div className={`hidden min-w-0 sm:block ${untertitel ? "" : "lg:col-start-3"}`}>{rechts}</div>}
               </div>
-              {rechts && <div className="min-w-0">{rechts}</div>}
-            </div>
-            <div className="mt-6">{children}</div>
+            )}
+            <div className={untertitel || rechts ? "mt-5" : ""}>{children}</div>
           </div>
         </section>
       </main>

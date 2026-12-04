@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { cookieEinstellungenOeffnen } from "@/components/cookie-banner";
 import { useI18n } from "@/lib/i18n";
 import { WEB_VERSION, useAppVersion } from "@/lib/version";
+import { LensLeiste } from "@/components/lens-leiste";
 
 /**
  * Schlichte Fußzeile. Bewusst NICHT die große PPS-Fußzeile aus dem KI-Coach:
@@ -15,7 +16,9 @@ export function Footer() {
   const de = lang === "de";
   const app = useAppVersion(); // nur in der Android-App, sonst null
   return (
-    <footer className="bg-[#292524] text-sm text-stone-300">
+    <footer className="bg-[#292524] pb-[68px] text-sm text-stone-300 sm:pb-0">
+      {/* v23: Handy-Leiste unten (nur unter 640 px) */}
+      <LensLeiste />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-3">
         <span>
           © 2026 ProPhotoSkills ·{" "}
